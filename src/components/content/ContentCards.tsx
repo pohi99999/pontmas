@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Calendar, CheckCircle2, ExternalLink, GraduationCap, MapPin } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
-import { publicImage } from '@/content/public';
+import { newsExcerpt, programTopic, publicImage } from '@/content/public';
 import { descriptionBlocks, HIR_KIEMELES, HIR_PLAKAT, type NewsPoster } from '@/content/hirMegjelenes';
 import type { ContentImage, NewsItem, ProgramItem } from '@/content/types';
 
@@ -241,6 +241,50 @@ export function NewsCard({ item }: { item: NewsItem }) {
   );
 }
 
+/**
+ * The home page's "Aktuális" card (Edina 2026-11-30, Marveen 9739): the item homeNews() picks from the news list,
+ * short: badge, date, title, place, the first paragraph cut to a few lines, and a link to the whole item on
+ * /hirek. With a poster, a small copy of it beside the text from 640 px.
+ */
+export function HomeNewsCard({ item }: { item: NewsItem }) {
+  const poster = HIR_PLAKAT.get(item.id);
+  return (
+    <article data-fooldal-hir className="rounded-[2rem] border border-blue-100 bg-blue-50 p-6 sm:p-8 sm:flex sm:items-start sm:gap-8">
+      {poster && (
+        <div className="hidden sm:block flex-none w-40">
+          <NewsPosterView poster={poster} />
+        </div>
+      )}
+      <div className="min-w-0 flex-1 space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge variant="info">{item.badge}</Badge>
+          {item.date && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800">
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>{item.date}</span>
+            </span>
+          )}
+        </div>
+        <h3 className="display text-2xl text-slate-900 leading-snug break-words max-md:hyphens-auto md:text-balance">{item.title}</h3>
+        {item.location && (
+          <p className="flex items-start gap-2 text-sm text-slate-700">
+            <MapPin className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{item.location}</span>
+          </p>
+        )}
+        <p className="text-sm text-slate-600 leading-relaxed">{newsExcerpt(item.description)}</p>
+        <Link
+          href="/hirek"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-900 transition-colors"
+        >
+          <span>Részletek a Hírek oldalon</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 /** One card of the program list on /programok. */
 export function ProgramCard({ program }: { program: ProgramItem }) {
   return (
@@ -291,7 +335,8 @@ export function ProgramCard({ program }: { program: ProgramItem }) {
       )}
 
       <div className="flex justify-end pt-2">
-        <Button href="/kapcsolat" variant="ghost" size="sm" rightIcon={<ArrowRight size={14} />}>
+        {/* opens the contact form on this program's topic (Edina 2026-11-30) */}
+        <Button href={`/kapcsolat?topic=${programTopic(program)}`} variant="ghost" size="sm" rightIcon={<ArrowRight size={14} />}>
           Érdeklődés és részletek
         </Button>
       </div>

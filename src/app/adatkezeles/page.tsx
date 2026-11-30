@@ -45,14 +45,14 @@ export default function AdatkezelesPage() {
               <li><strong>Székhely:</strong> {ADDRESS_LINE}</li>
               {/* Edina, 2026-11-13: the number in the foundation's rules is the right one (src/lib/foundation.ts) */}
               <li><strong>Nyilvántartási szám:</strong> {FOUNDATION.registrationNumber}</li>
+              {/* Edina, 2026-11-30: the court and the case number of the court's extract (src/lib/foundation.ts) */}
+              <li><strong>Nyilvántartó bíróság:</strong> {FOUNDATION.registryCourt} ({FOUNDATION.registryCaseNumber})</li>
               <li><strong>Adószám:</strong> {FOUNDATION.taxNumber}</li>
               <li><strong>Telefon:</strong> {FOUNDATION.phone} ({FOUNDATION.contactPerson})</li>
+              {/* Edina 2026-11-30: az adatvédelmi kérelmek címe a foundation.ts privacyEmail-je (Marveen 9741). Only on this page. */}
               <li>
-                <strong>E-mail:</strong>
-                <Review kind="kerdes">
-                  Melyik postafiók fogadja az adatvédelmi kérelmeket? A pontmas.hu-s cím mögött még nincs postafiók, a 2024-es
-                  szabályzatban álló Gmail-címet pedig az alapítvány kérésére nem tesszük ki.
-                </Review>
+                <strong>E-mail (adatvédelmi kérelmek):</strong>{' '}
+                <a href={`mailto:${FOUNDATION.privacyEmail}`} className="underline">{FOUNDATION.privacyEmail}</a>
               </li>
               <li>
                 <strong>Képviselő:</strong> {/* Péter's confirmation, 2026-11-10 (Telegram 14695) */}
@@ -237,9 +237,8 @@ export default function AdatkezelesPage() {
           </Section>
 
           <Section id="hataly" title="8. Hatály">
-            <p>
-              <Review kind="kerdes">A hatálybalépés napja.</Review>
-            </p>
+            {/* Edina 2026-11-30: in force from the day the site went live (Marveen 9739) */}
+            <p>Ez a tájékoztató 2026. november 27-től hatályos.</p>
             <p>
               Az alapítvány 2024. szeptember 13-án kelt adatvédelmi szabályzata a{' '}
               <Link href="/dokumentumok" className="underline">Dokumentumtárban</Link> letölthető.

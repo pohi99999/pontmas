@@ -14,7 +14,7 @@ test('a page with an open review marker is a draft: banner shown, not indexed', 
     const { metadata } = await src(p);
     if (hasMarker(text)) {
       assert.equal(LEGAL_DRAFT, true, `${p} has open review points, so LEGAL_DRAFT must stay true`);
-      assert.ok(text.includes('Tervezet: ez a szöveg még nem hatályos.'), `${p} shows the draft banner`);
+      assert.ok(text.includes('Tervezet: a kiemelt pontok még jóváhagyásra várnak.'), `${p} shows the draft banner`);
       assert.deepEqual(metadata.robots, { index: false, follow: false }, `${p} is not indexed`);
     }
   }
@@ -115,4 +115,19 @@ test('footer and contact form link the legal pages, and the notice links the 202
   assert.ok((await renderHtml('app/dokumentumok/page.tsx')).includes('pontmas-adatvedelmi-szabalyzat-2024.pdf'), 'the documents page offers the 2024 policy');
   assert.ok((await renderHtml('app/kapcsolat/page.tsx')).includes('href="/adatkezeles"') ||
     (await renderHtml('components/forms/ContactForm.tsx')).includes('href="/adatkezeles"'), 'contact form links the notice');
+});
+
+// Edina 2026-11-30 (Marveen 9739, 9745): the court, the case number and the effective date are facts now, not
+// open questions; the page says them, and the banner no longer contradicts the effective date.
+test('the register court, the case number and the effective date are stated, not asked', async () => {
+  for (const p of PAGES) {
+    const text = visibleText(await renderHtml(p));
+    assert.ok(text.includes('Nyilvántartó bíróság: Szombathelyi Törvényszék (1800/Pk.60043/2015)'), `${p}: the court`);
+    assert.ok(!text.includes('a nyilvántartó törvényszék neve'), `${p}: the court is still asked`);
+    assert.ok(!text.includes('még nem hatályos'), `${p}: the banner still says "not in force"`);
+  }
+  const notice = visibleText(await renderHtml('app/adatkezeles/page.tsx'));
+  assert.ok(notice.includes('Ez a tájékoztató 2026. november 27-től hatályos.'));
+  assert.ok(!notice.includes('A hatálybalépés napja.'));
+  assert.ok(!notice.includes('Melyik postafiók fogadja az adatvédelmi kérelmeket?'));
 });

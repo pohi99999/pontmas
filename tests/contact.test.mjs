@@ -15,6 +15,6 @@ test('Contact page includes SectionHeader, the contact person, and ContactForm',
   assert.ok(visibleText(html).includes('Rumi Edina') && html.includes('href="tel:+36209698715"'), 'Contact page must list the contact person and phone');
   assert.ok(visibleText(html).includes('9700 Szombathely'), 'Contact page must contain Szombathely address');
   assert.ok(contactContent.includes('ContactForm'), 'Contact page must embed ContactForm');
-  // No mailbox behind info@pontmas.hu yet (no MX), and the two Gmail addresses must not be published.
-  assert.ok(!contactContent.includes('info@pontmas.hu'), 'Contact page must not list info@pontmas.hu');
+  // Marveen 9748: info@pontmas.hu receives mail since 2026-11-30, so the page lists it as a mail link
+  assert.ok(html.includes('href="mailto:info@pontmas.hu"') && visibleText(html).includes('info@pontmas.hu'), 'Contact page must list info@pontmas.hu');
 });

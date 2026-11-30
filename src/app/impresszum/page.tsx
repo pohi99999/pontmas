@@ -33,7 +33,8 @@ export default function ImpresszumPage() {
               <li><strong>Székhely:</strong> {ADDRESS_LINE}</li>
               {/* Edina, 2026-11-13: the number in the foundation's rules is the right one (src/lib/foundation.ts) */}
               <li><strong>Nyilvántartási szám:</strong> {FOUNDATION.registrationNumber}</li>
-              <li><strong>Nyilvántartó bíróság:</strong> <Review kind="kerdes">a nyilvántartó törvényszék neve</Review></li>
+              {/* Edina, 2026-11-30: the court and the case number of the court's extract (src/lib/foundation.ts) */}
+              <li><strong>Nyilvántartó bíróság:</strong> {FOUNDATION.registryCourt} ({FOUNDATION.registryCaseNumber})</li>
               <li><strong>Adószám:</strong> {FOUNDATION.taxNumber}</li>
               <li>
                 <strong>Képviselő:</strong> {/* Péter's confirmation, 2026-11-10 (Telegram 14695) */}

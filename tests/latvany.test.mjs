@@ -46,7 +46,8 @@ test('footer: the sitemap in two columns on phones, every link and button at lea
   assert.match(html, /<ul class="grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-0 lg:gap-y-2 text-sm">/);
   const targets = [...html.matchAll(/<(a|button)\b[^>]*class="([^"]*)"/g)];
   // T5: the bottom row has three links (reports, the privacy notice, the imprint); it had two
-  assert.equal(targets.length, 17, 'eleven sitemap links, phone, Facebook, the donation button, three bottom links');
+  // Edina 2026-11-30: the public Facebook page joins the closed group; Marveen 9748: the e-mail (19 targets, was 17)
+  assert.equal(targets.length, 19, 'eleven sitemap links, phone, e-mail, the Facebook page and group, the donation button, three bottom links');
   for (const [, , cls] of targets) assert.ok(cls.split(' ').includes('max-lg:min-h-11'), cls);
   // the phone link keeps its space after the comma (a flex <a> would drop it)
   assert.ok(visibleText(html).includes('Rumi Edina, +36 20 969 8715'));

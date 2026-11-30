@@ -16,6 +16,12 @@ export const FOUNDATION = {
   taxNumber: '18654996-1-18',
   /** Nyilvántartási szám. */
   registrationNumber: '18-01-0000323',
+  /** The court that keeps the register, and the case number on its extract (Edina 2026-11-30, Marveen 9739). */
+  registryCourt: 'Szombathelyi Törvényszék',
+  registryCaseNumber: '1800/Pk.60043/2015',
+  /** Where requests about personal data go: Edina 2026-11-30 ("A pontmas2024@gmailre írhatnak"), Marveen 9741.
+   *  Shown on the privacy notice only; tests/contact-data.test.mjs keeps it off every other page. */
+  privacyEmail: 'pontmas2024@gmail.com',
   bankName: 'Erste Bank',
   bankAccount: '11600006-00000000-75701521',
   address: {
@@ -25,12 +31,20 @@ export const FOUNDATION = {
     country: 'HU',
   },
   contactPerson: 'Rumi Edina',
-  /** As shown on the page. */
+  /** The foundation's own address, live since 2026-11-30 15:04 (ImprovMX forwards it to the foundation's Gmail;
+   *  Marveen 9748: test mail DELIVERED). Shown on /kapcsolat and in the footer. */
+  email: 'info@pontmas.hu',
+  /** As shown on the page. Edina 2026-11-30: the Google business profile and her signature carry this number too. */
   phone: '+36 20 969 8715',
+  /** The foundation's public Facebook page (Edina 2026-11-30, Marveen 9739); the closed group is a separate link. */
+  facebookPage: 'https://www.facebook.com/profile.php?id=61596841852254',
 } as const;
 
 /** "9700 Szombathely, Váci M. utca 12. 3./15." */
 export const ADDRESS_LINE = `${FOUNDATION.address.postalCode} ${FOUNDATION.address.city}, ${FOUNDATION.address.street}`;
+
+/** "mailto:info@pontmas.hu" */
+export const EMAIL_HREF = `mailto:${FOUNDATION.email}`;
 
 /** "tel:+36209698715": the shown number without spaces. */
 export const PHONE_HREF = `tel:${FOUNDATION.phone.replace(/\s+/g, '')}`;

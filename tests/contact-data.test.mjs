@@ -14,10 +14,33 @@ const src = files(path.resolve('src')).map((f) => [f, fs.readFileSync(f, 'utf8')
 
 test('no page mentions the closed AOSZ Info-Pont or an unpublished e-mail address', () => {
   for (const [f, s] of src) {
-    for (const bad of ['Info-Pont', 'info@pontmas.hu', 'pontmas.alapitvany@gmail.com', 'pontmas2024@gmail.com'])
+    // info@pontmas.hu is allowed since 2026-11-30 (Marveen 9748: the mailbox works); the old Gmail address is not
+    for (const bad of ['Info-Pont', 'pontmas.alapitvany@gmail.com'])
       assert.ok(!s.includes(bad), `${path.relative(process.cwd(), f)} contains ${bad}`);
   }
   assert.ok(!TOPICS.includes('aosz'), 'the contact form must not offer an Info-Pont appointment');
+});
+
+// Edina 2026-11-30 (Marveen 9741): requests about personal data may go to pontmas2024@gmail.com. The address
+// is published on the privacy notice ONLY: it is spelled once, in src/lib/foundation.ts, and only the notice
+// reads it. Every other page keeps it off, as before.
+const PRIVACY_EMAIL = 'pontmas2024@gmail.com';
+const PRIVACY_PAGE = path.resolve('src/app/adatkezeles/page.tsx');
+const FOUNDATION_FILE = path.resolve('src/lib/foundation.ts');
+
+test('the privacy e-mail is spelled only in foundation.ts and read only by the privacy notice', () => {
+  assert.equal(FOUNDATION.privacyEmail, PRIVACY_EMAIL);
+  for (const [f, s] of src) {
+    if (f !== FOUNDATION_FILE) assert.ok(!s.includes(PRIVACY_EMAIL), `${path.relative(process.cwd(), f)} spells the privacy e-mail`);
+    if (f !== FOUNDATION_FILE && f !== PRIVACY_PAGE) assert.ok(!/privacyEmail/.test(s), `${path.relative(process.cwd(), f)} reads the privacy e-mail`);
+  }
+});
+
+test('the privacy notice shows the address as a mail link, the imprint does not', async () => {
+  const notice = await renderHtml('app/adatkezeles/page.tsx');
+  assert.ok(notice.includes(`href="mailto:${PRIVACY_EMAIL}"`), 'the notice has no mail link to the privacy address');
+  assert.ok(visibleText(notice).includes(`E-mail (adatvédelmi kérelmek): ${PRIVACY_EMAIL}`));
+  assert.ok(!(await renderHtml('app/impresszum/page.tsx')).includes(PRIVACY_EMAIL), 'the imprint shows the privacy address');
 });
 
 // Edina 2026-11-13 (Péter 15449): Edit is no longer the AOSZ vice-president. The foundation stays an AOSZ

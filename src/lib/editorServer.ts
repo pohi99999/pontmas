@@ -32,6 +32,8 @@ export async function editorDeps(): Promise<EditorDeps> {
       revalidateTag(CONTENT_TAG, { expire: 0 });
       revalidatePath('/hirek');
       revalidatePath('/programok');
+      // the home page shows the current news item too (Edina 2026-11-30, Marveen 9739)
+      revalidatePath('/');
     },
     defer: (task) => after(task),
     log: (msg) => console.warn(msg),

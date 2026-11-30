@@ -18,7 +18,9 @@ export function DraftBanner() {
   if (!LEGAL_DRAFT) return null;
   return (
     <div role="note" className="mb-10 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5 text-amber-900">
-      <p className="font-bold">Tervezet: ez a szöveg még nem hatályos.</p>
+      {/* Marveen 9745 (2026-11-30): the notice now states its effective date (Edina), so the banner no longer says
+          "not in force"; it says what is still true: the marked points wait for approval. */}
+      <p className="font-bold">Tervezet: a kiemelt pontok még jóváhagyásra várnak.</p>
       <p className="mt-1 text-sm leading-relaxed">
         A kiemelt pontokat az alapítványnak és jogi tanácsadójának jóvá kell hagynia. A [JOGI ÁTNÉZÉS] jelölés
         megfogalmazást, a [KÉRDÉS] jelölés hiányzó adatot jelez.

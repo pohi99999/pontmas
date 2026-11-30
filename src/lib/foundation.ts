@@ -31,6 +31,9 @@ export const FOUNDATION = {
     country: 'HU',
   },
   contactPerson: 'Rumi Edina',
+  /** The foundation's own address, live since 2026-11-30 15:04 (ImprovMX forwards it to the foundation's Gmail;
+   *  Marveen 9748: test mail DELIVERED). Shown on /kapcsolat and in the footer. */
+  email: 'info@pontmas.hu',
   /** As shown on the page. Edina 2026-11-30: the Google business profile and her signature carry this number too. */
   phone: '+36 20 969 8715',
   /** The foundation's public Facebook page (Edina 2026-11-30, Marveen 9739); the closed group is a separate link. */
@@ -39,6 +42,9 @@ export const FOUNDATION = {
 
 /** "9700 Szombathely, Váci M. utca 12. 3./15." */
 export const ADDRESS_LINE = `${FOUNDATION.address.postalCode} ${FOUNDATION.address.city}, ${FOUNDATION.address.street}`;
+
+/** "mailto:info@pontmas.hu" */
+export const EMAIL_HREF = `mailto:${FOUNDATION.email}`;
 
 /** "tel:+36209698715": the shown number without spaces. */
 export const PHONE_HREF = `tel:${FOUNDATION.phone.replace(/\s+/g, '')}`;

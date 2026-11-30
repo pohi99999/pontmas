@@ -4,8 +4,8 @@
 // for it, shown in the same format as everywhere else on the site.
 // Hours: Tuesday and Friday 9-13. Her 11-13 text had Friday 9-12; her mail of 2026-11-17 11:56 confirms Friday
 // 9-13 too, so the poster and her mail now agree and the hours follow them. Whether the poster itself goes on the
-// page is not decided. No e-mail address: the foundation's own info@ address receives no mail yet (no MX record,
-// 2026-11-13).
+// page is not decided. No e-mail address on this page: info@pontmas.hu receives mail since 2026-11-30 (Marveen 9748)
+// and is shown on /kapcsolat and in the footer; Edina's text here has none.
 
 import { FOUNDATION } from '@/lib/foundation';
 

@@ -53,7 +53,6 @@ test('the contact page shows the office, Tuesday and Friday 9-13, and the phone'
   assert.ok(text.includes('Kedd: 9.00-13.00') && text.includes('Péntek: 9.00-13.00'));
   assert.ok(text.includes('Székhely és cím'), 'the registered seat stays');
   assert.ok(html.includes('href="tel:+36209698715"') && text.includes('+36 20 969 8715'));
-  assert.ok(!text.includes('info@pontmas.hu'));
 });
 
 // 5) programs: every "Érdeklődés" button opens the form on a topic the form offers
@@ -89,5 +88,17 @@ test('the public Facebook page is linked in the footer and on the contact page',
     const html = await renderHtml(p);
     assert.ok(html.includes(link), `${p} has no link to the Facebook page`);
     assert.match(html, new RegExp(`${link.replace(/[.?]/g, '\\$&')}[^>]*target="_blank"[^>]*rel="noopener noreferrer"`), p);
+  }
+});
+
+// Marveen 9748: info@pontmas.hu works since 2026-11-30; it is the public address on /kapcsolat and in the footer,
+// while the Gmail address stays on the privacy notice only.
+test('info@pontmas.hu is a mail link on the contact page and in the footer; the Gmail address is not', async () => {
+  assert.equal(FOUNDATION.email, 'info@pontmas.hu');
+  for (const p of ['app/kapcsolat/page.tsx', 'components/layout/Footer.tsx']) {
+    const html = await renderHtml(p);
+    assert.ok(html.includes('href="mailto:info@pontmas.hu"'), `${p}: no mail link`);
+    assert.ok(visibleText(html).includes('info@pontmas.hu'), `${p}: the address is not shown`);
+    assert.ok(!html.includes(FOUNDATION.privacyEmail), `${p}: shows the privacy Gmail address`);
   }
 });

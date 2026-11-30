@@ -14,7 +14,8 @@ const src = files(path.resolve('src')).map((f) => [f, fs.readFileSync(f, 'utf8')
 
 test('no page mentions the closed AOSZ Info-Pont or an unpublished e-mail address', () => {
   for (const [f, s] of src) {
-    for (const bad of ['Info-Pont', 'info@pontmas.hu', 'pontmas.alapitvany@gmail.com'])
+    // info@pontmas.hu is allowed since 2026-11-30 (Marveen 9748: the mailbox works); the old Gmail address is not
+    for (const bad of ['Info-Pont', 'pontmas.alapitvany@gmail.com'])
       assert.ok(!s.includes(bad), `${path.relative(process.cwd(), f)} contains ${bad}`);
   }
   assert.ok(!TOPICS.includes('aosz'), 'the contact form must not offer an Info-Pont appointment');

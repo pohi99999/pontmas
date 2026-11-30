@@ -6,7 +6,7 @@ import { IRODA_CIM, IRODANK } from '@/content/irodank';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
 import ContactForm from '@/components/forms/ContactForm';
-import { FOUNDATION, ADDRESS_LINE, PHONE_HREF } from '@/lib/foundation';
+import { FOUNDATION, ADDRESS_LINE, PHONE_HREF, EMAIL_HREF } from '@/lib/foundation';
 
 // The description is the page's own opening sentence (its header's subtitle).
 export const metadata: Metadata = titledPage(
@@ -74,6 +74,10 @@ export default function KapcsolatPage() {
                   <p className="text-slate-600 text-sm mt-0.5">{FOUNDATION.contactPerson}</p>
                   <a href={PHONE_HREF} className="text-blue-600 hover:text-blue-800 font-semibold text-sm mt-0.5 block">
                     {FOUNDATION.phone}
+                  </a>
+                  {/* Marveen 9748: info@pontmas.hu receives mail since 2026-11-30 */}
+                  <a href={EMAIL_HREF} className="text-blue-600 hover:text-blue-800 font-semibold text-sm mt-0.5 block">
+                    {FOUNDATION.email}
                   </a>
                 </div>
               </div>

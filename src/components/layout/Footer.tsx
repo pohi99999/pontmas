@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart, Phone, MapPin, ExternalLink, ShieldCheck } from 'lucide-react';
-import { FOUNDATION, ADDRESS_LINE, PHONE_HREF } from '@/lib/foundation';
+import { Heart, Phone, MapPin, ExternalLink, ShieldCheck, Mail } from 'lucide-react';
+import { FOUNDATION, ADDRESS_LINE, PHONE_HREF, EMAIL_HREF } from '@/lib/foundation';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -87,6 +87,11 @@ export default function Footer() {
               <li className="flex items-center gap-2.5">
                 <Phone size={18} className="text-blue-400 flex-shrink-0" />
                 <a href={PHONE_HREF} className="inline-flex max-lg:min-h-11 items-center hover:text-white transition-colors"><span>{FOUNDATION.contactPerson}, <span className="whitespace-nowrap">{FOUNDATION.phone}</span></span></a>
+              </li>
+              {/* Marveen 9748: info@pontmas.hu receives mail since 2026-11-30 */}
+              <li className="flex items-center gap-2.5">
+                <Mail size={18} className="text-blue-400 flex-shrink-0" />
+                <a href={EMAIL_HREF} className="inline-flex max-lg:min-h-11 items-center hover:text-white transition-colors">{FOUNDATION.email}</a>
               </li>
               {/* Edina 2026-11-30: the public page (src/lib/foundation.ts), above the closed group */}
               <li className="lg:pt-1">

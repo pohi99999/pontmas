@@ -40,7 +40,15 @@ test('the people: roles from a source, the two portraits up, a card without a ph
   assert.equal(edina.szerep, 'Alapítványi munkatárs');
   for (const t of CSAPAT) assert.ok(t.forras.length > 10, t.nev);
   // Péter 14680: these two portraits go up now; the files exist, 4:5
-  assert.deepEqual(lathatoCsapat(CSAPAT).map((t) => t.nev), ['Pohánka Edit', 'Rumi Edina']);
+  // Edina 2026-11-30: the board by name, from the founding document (Dóra's name as Edina corrected it); no photos yet
+  assert.deepEqual(lathatoCsapat(CSAPAT).map((t) => t.nev), [
+    'Pohánka Edit', 'Horváth Gyula Lászlóné', 'Németh Krisztina', 'Bárdosi Emőke Ilona', 'Boros Zsanett',
+    'Farkas-Kovács Dóra', 'Sarangné Vass Edina Éva', 'Stéger Rita Anna', 'Szép Nikoletta', 'Rumi Edina',
+  ]);
+  for (const t of CSAPAT.filter((t) => t.szerep === 'A kuratórium tagja')) {
+    assert.equal(t.foto, undefined, `${t.nev}: no photo yet, the card shows the initials`);
+    assert.match(t.forras, /pontmas-alapito-okirat\.pdf/, t.nev);
+  }
   for (const t of [edit, edina]) {
     const buf = fs.readFileSync('public' + t.foto);
     assert.equal(buf.toString('ascii', 8, 12), 'WEBP', t.foto);
@@ -58,4 +66,13 @@ test('placed on /rolunk', () => {
   const p = read('src/app/rolunk/page.tsx');
   assert.match(p, /<AmiertDolgozunk \/>\s*<SzuloiGondolatok \/>/);
   assert.match(p, /<CsapatSor \/>/);
+});
+
+// Edina 2026-11-30: "Kovács Dóra" is "Farkas-Kovács Dóra" everywhere; the old forms appear nowhere a visitor reads.
+test('the board on /rolunk: every name shown, Dóra by her corrected name only', async () => {
+  const { renderHtml, visibleText } = await import('./helpers/render.mjs');
+  const text = visibleText(await renderHtml('app/rolunk/page.tsx'));
+  for (const t of lathatoCsapat(CSAPAT)) assert.ok(text.includes(t.nev), `${t.nev} is not on /rolunk`);
+  assert.ok(text.includes('Farkas-Kovács Dóra'));
+  assert.ok(!/Pappné Kovács Dóra|(?<!Farkas-)Kovács Dóra/.test(text), 'an old form of the name is shown');
 });

@@ -22,6 +22,58 @@ export const CSAPAT: readonly CsapatTag[] = [
     foto: '/csapat/pohanka-edit.webp',
     publikus: true,
   },
+  // The other board members (Edina 2026-11-30, Marveen 9739: at least by name, photos later), in the order of the
+  // founding document's list. The founding document of 2017 names "Pappné Kovács Dóra"; Edina's correction is
+  // "Farkas-Kovács Dóra" (Marveen 9744). Whether the 2017 list is today's board is being asked from Edina
+  // (Marveen 9744): this block is its own commit, and goes out of the PR before the merge if it is not confirmed.
+  {
+    nev: 'Horváth Gyula Lászlóné',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
+  {
+    nev: 'Németh Krisztina',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
+  {
+    nev: 'Bárdosi Emőke Ilona',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
+  {
+    nev: 'Boros Zsanett',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
+  {
+    nev: 'Farkas-Kovács Dóra',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal + Edina 2026-11-30 (a név javítása)',
+    publikus: true,
+  },
+  {
+    nev: 'Sarangné Vass Edina Éva',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
+  {
+    nev: 'Stéger Rita Anna',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
+  {
+    nev: 'Szép Nikoletta',
+    szerep: 'A kuratórium tagja',
+    forras: 'public/dokumentumok/pontmas-alapito-okirat.pdf (alapító okirat, kelt Szombathely, 2017. augusztus 4.), V. fejezet 1. pont, 4-5. oldal',
+    publikus: true,
+  },
   {
     nev: 'Rumi Edina',
     szerep: 'Alapítványi munkatárs',

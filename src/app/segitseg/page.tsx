@@ -86,8 +86,10 @@ export default function HelpPage() {
         "Biztonságos, autizmus-barát családi programok",
         "Gyermekfoglalkozások képzett segítőkkel",
       ],
-      linkText: "Következő szülőklub megtekintése",
-      linkHref: "/hirek",
+      // Edina 2026-11-30 (Marveen 9739): the link led to /hirek, where the newest parent club is the ended one of
+      // 2024-10-26 (measured on the live /hirek the same day: no later parent club item). No current item, so no link.
+      linkText: "",
+      linkHref: "",
     },
   ];
 
@@ -147,6 +149,7 @@ export default function HelpPage() {
                   </div>
                 </div>
 
+                {service.linkHref && (
                 <div className="pt-6 mt-4 border-t border-slate-100">
                   <Link
                     href={service.linkHref}
@@ -156,6 +159,7 @@ export default function HelpPage() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
+                )}
               </div>
             );
           })}

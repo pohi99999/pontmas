@@ -12,11 +12,20 @@ import { CommunityBand } from '@/components/content/Gallery';
 import CtaBand from '@/components/ui/CtaBand';
 import { EGYSZAZALEK, forint } from '@/content/egyszazalek';
 import { FOUNDATION } from '@/lib/foundation';
+import { HomeNewsCard } from '@/components/content/ContentCards';
+import { getPublicContent } from '@/content/publicContent';
+import { homeNews } from '@/content/public';
 
 // The home page's title and description are the site's own (the layout's); its address is its own.
 export const metadata: Metadata = pageMetadata('/');
 
-export default function Home() {
+// The "Aktuális" block reads the news list (the editor's store, or the seed), like /hirek; the editor's save
+// revalidates this page too (src/lib/editorServer.ts).
+export const revalidate = 3600;
+
+export default async function Home() {
+  const { content } = await getPublicContent();
+  const hir = homeNews(content.news);
   const stats = [
     { value: '2015 óta', label: 'Segítjük a családokat', count: { from: 2005, to: 2015, suffix: '' } },
     { value: '40+', label: 'Érintett család hálózatunkban', count: { from: 0, to: 40, suffix: '+' } },
@@ -100,6 +109,18 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+      {/* 2/b. Aktuális (Edina 2026-11-30, Marveen 9739): the next event or the latest news, picked from the news
+          list by homeNews(), never typed in here; no block at all when the list has nothing current. */}
+      {hir && (
+        <section aria-labelledby="aktualis-cim" className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="aktualis-cim" className="eyebrow mb-5">
+            <span className="pont" aria-hidden="true" />
+            Aktuális
+          </h2>
+          <HomeNewsCard item={hir} />
+        </section>
+      )}
 
       {/* 3. Fő Tevékenységek & Pillérek */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8">

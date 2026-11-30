@@ -192,6 +192,8 @@ function ContactFormInner() {
             <option value="szakkonyvtar">Szakkönyvtári kölcsönzés</option>
             <option value="intezmenyi-tanacsadas">Intézményi és iskolai integrációs tájékoztatás</option>
             <option value="szulo">Szülőklub-regisztráció és részvétel</option>
+            <option value="rendezveny">Rendezvények és családi programok (Kék Séta, családi napok)</option>
+            <option value="tabor">Nyári táborok</option>
             <option value="onkentes">Önkéntes segítőnek jelentkezem</option>
             <option value="tamogatas">Támogatás és céges adományozás</option>
           </select>

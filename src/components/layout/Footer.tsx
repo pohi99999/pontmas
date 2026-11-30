@@ -88,7 +88,19 @@ export default function Footer() {
                 <Phone size={18} className="text-blue-400 flex-shrink-0" />
                 <a href={PHONE_HREF} className="inline-flex max-lg:min-h-11 items-center hover:text-white transition-colors"><span>{FOUNDATION.contactPerson}, <span className="whitespace-nowrap">{FOUNDATION.phone}</span></span></a>
               </li>
+              {/* Edina 2026-11-30: the public page (src/lib/foundation.ts), above the closed group */}
               <li className="lg:pt-1">
+                <a
+                  href={FOUNDATION.facebookPage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex max-lg:min-h-11 items-center gap-1.5 text-xs text-sky-300 hover:text-sky-200 transition-colors"
+                >
+                  <span>Facebook-oldalunk</span>
+                  <ExternalLink size={12} />
+                </a>
+              </li>
+              <li>
                 <a 
                   href="https://www.facebook.com/groups/1622445488007296/?locale=hu_HU" 
                   target="_blank" 

@@ -13,6 +13,9 @@ export const TOPICS = [
   'szakkonyvtar',
   'intezmenyi-tanacsadas',
   'szulo',
+  // Edina 2026-11-30 (Marveen 9739): the programs' "Érdeklődés" buttons open the form on their own topic
+  'rendezveny',
+  'tabor',
   'onkentes',
   'tamogatas',
 ] as const;

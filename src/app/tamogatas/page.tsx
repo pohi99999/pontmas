@@ -108,7 +108,8 @@ export default function TamogatasPage() {
             </h2>
 
             <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
-              Céges adományozás esetén hivatalos adóigazolást állítunk ki, amellyel vállalkozása társasági adókedvezményt vehet igénybe. Célzott eseményszponzorációra is lehetőség van.
+              {/* Edina 2026-11-30: the foundation is not közhasznú, so no corporate tax relief is promised here (Marveen 9739) */}
+              Vállalkozása adománnyal vagy egy-egy rendezvényünk célzott támogatásával is segítheti munkánkat. Keressen minket, és egyeztetjük a részleteket.
             </p>
 
             <div className="pt-4 border-t border-slate-100 mt-auto">

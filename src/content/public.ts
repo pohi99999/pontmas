@@ -68,6 +68,39 @@ export function splitNews(items: NewsItem[]): { featured: NewsItem | null; rest:
   return { featured, rest: visible.filter((n) => n !== featured) };
 }
 
+/**
+ * The one news item the home page shows (Edina 2026-11-30, Marveen 9739: "the next event or the latest news",
+ * from the news list, never typed into the page): the /hirek banner item when there is one, otherwise the
+ * newest visible item that is not an ended event. Null when there is nothing to show; the home page then
+ * shows no news block at all.
+ */
+export function homeNews(items: NewsItem[]): NewsItem | null {
+  const { featured, rest } = splitNews(items);
+  if (featured) return featured;
+  const current = rest.filter((n) => !LEZARULT_ESEMENYEK.has(n.id));
+  return [...current].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0] ?? null;
+}
+
+/** The first paragraph of a description, cut at a word boundary to at most `max` characters, with "…" when cut. */
+export function newsExcerpt(text: string, max = 220): string {
+  const first = (text.split(/\n[ \t]*\n+/).map((p) => p.trim()).find(Boolean) ?? '').replace(/\s+/g, ' ');
+  if (first.length <= max) return first;
+  const cut = first.slice(0, max + 1);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > 0 ? cut.slice(0, at) : first.slice(0, max)).replace(/[\s,;:–-]+$/, '')}…`;
+}
+
+/**
+ * The contact form topic a program's "Érdeklődés" button opens (Edina 2026-11-30, Marveen 9739). A parent club
+ * goes to the parent club topic, a camp to the camps, every other program (Kék Séta, family days, and whatever the
+ * editor adds later) to events and family programs. Every value is one of TOPICS in src/lib/contact.ts.
+ */
+export function programTopic(program: Pick<ProgramItem, 'category' | 'title'>): 'szulo' | 'tabor' | 'rendezveny' {
+  if (/szülőklub/i.test(program.title)) return 'szulo';
+  if (program.category === 'camp') return 'tabor';
+  return 'rendezveny';
+}
+
 export function visiblePrograms(items: ProgramItem[]): ProgramItem[] {
   return items.filter((p) => !p.hidden);
 }

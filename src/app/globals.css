@@ -521,8 +521,23 @@ h2 {
 .pm-advent-dialog__zar { border: 1px solid rgb(239 226 189 / 0.6); color: #efe2bd; background: transparent; }
 .pm-advent-dialog__zar:hover { background: rgb(239 226 189 / 0.1); }
 .pm-advent-dialog .pm-advent-dialog__zar:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 2px !important; }
-.pm-advent-dialog__mondat { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.375rem; line-height: 1.35; color: #efe2bd; }
-@media (min-width: 640px) { .pm-advent-dialog__mondat { font-size: 1.625rem; } }
+/* The sentence under the picture is a quiet caption (Péter 19437/19440, Marveen 9940): the picture already says it in
+   large letters, so this line is smaller, centred, in a festive italic and a softer cream (AA on the green). It stays a
+   text for a screen reader and for a picture that does not load. */
+.pm-advent-dialog__mondat {
+  font-family: var(--font-advent), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-align: center;
+  color: #d8cba6;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+@media (min-width: 640px) { .pm-advent-dialog__mondat { font-size: 1.1875rem; } }
+/* High contrast: the plain text face, full cream. (The soft mode keeps the caption as it is: a quiet italic.) */
+.contrast-high .pm-advent-dialog__mondat { font-family: inherit; font-style: normal; font-size: 1.0625rem; color: #efe2bd; }
 
 /* The soft mode: even quieter. No glow and no ribbon, the branch faint, the light shadows gone. */
 .sensory-friendly .pm-advent { background-image: none; }

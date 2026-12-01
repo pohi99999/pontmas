@@ -135,12 +135,18 @@ export default async function Home() {
             <span className="pont" aria-hidden="true" />
             Adventi naptár
           </h2>
-          <p className="mb-5 text-base text-slate-700">
-            {advent.today
-              ? 'December 1-jétől 24-ig minden nap egy új ablak nyílik, a korábbiak később is megnézhetők.'
-              : 'Mind a 24 ablak kinyílt, bármelyik megnézhető.'}
-          </p>
-          <AdventCalendar windows={advent.windows} />
+          {/* The calendar's own panel in Edina's colours (Lumen 12-01, Péter 19413): the pine branch is cut from her
+              first advent picture (public/advent/fenyoag.webp), decoration only. */}
+          <div className="pm-advent">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/advent/fenyoag.webp" alt="" width={480} height={361} decoding="async" className="pm-advent__ag" />
+            <p className="pm-advent__bevezeto">
+              {advent.today
+                ? 'December 1-jétől 24-ig minden nap egy új ablak nyílik, a korábbiak később is megnézhetők.'
+                : 'Mind a 24 ablak kinyílt, bármelyik megnézhető.'}
+            </p>
+            <AdventCalendar windows={advent.windows} />
+          </div>
         </section>
       )}
 

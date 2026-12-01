@@ -118,6 +118,32 @@ test('the home page renders the calendar from publicAdvent() on the server, afte
   assert.ok(!/from '@\/content\/(?:publicContent|store|blobStore)'/.test(client), 'the client component reads no store');
 });
 
+// The look (Lumen 12-01, Péter 19413, Marveen 9924): Edina's colours, the site's serif, still. The classes are the
+// ones the stylesheet styles; the stylesheet has no animation for them, and the soft mode and high contrast tone them down.
+test('the look: each state has its own class, the numbers in the serif, no animation, quieter in the soft mode', () => {
+  const store = new MemoryContentStore();
+  const out = publicAdvent(calendar([day(1, store), day(2, store)]), at('2026-12-02T10:00:00Z'));
+  out.windows[2] = { day: 3, state: 'soon', today: false };
+  const html = renderToStaticMarkup(h(AdventCalendar, { windows: out.windows }));
+  assert.match(html, /data-advent-nap="1"[^>]*>\s*<button[^>]*class="[^"]*pm-ablak--nyitott/);
+  assert.match(html, /data-advent-nap="2"[^>]*>\s*<button[^>]*class="[^"]*pm-ablak--ma/);
+  assert.match(html, /data-advent-nap="3"[^>]*>\s*<div[^>]*class="[^"]*pm-ablak--hamarosan/);
+  assert.match(html, /data-advent-nap="4"[^>]*>\s*<div[^>]*class="[^"]*pm-ablak--zart/);
+  assert.ok(!/bg-blue-|ring-amber/.test(html), 'no trace of the old blue tiles');
+  const css = fs.readFileSync(path.resolve('src/app/globals.css'), 'utf8');
+  const block = css.slice(css.indexOf('.pm-advent {'));
+  assert.ok(block.length > 100, 'the advent styles are in globals.css');
+  assert.ok(!/animation|@keyframes/.test(block), 'nothing in the advent styles moves by itself');
+  assert.match(block, /\.pm-ablak__szam \{[^}]*font-family: var\(--font-display\)/, 'the numbers in the serif of the site (Fraunces)');
+  assert.match(block, /\.pm-advent-dialog__mondat \{[^}]*font-family: var\(--font-display\)/, 'the sentence in the serif');
+  for (const rule of ['.sensory-friendly .pm-ablak--zart', '.sensory-friendly .pm-ablak--ma', '.contrast-high .pm-advent__ag']) {
+    assert.ok(block.includes(rule), `${rule} is toned down`);
+  }
+  const page = fs.readFileSync(path.resolve('src/app/page.tsx'), 'utf8');
+  assert.match(page, /<img src="\/advent\/fenyoag\.webp" alt="" /, 'the pine branch is decoration (empty alt), a local file');
+  assert.ok(fs.existsSync(path.resolve('public/advent/fenyoag.webp')));
+});
+
 test('validation: days 1 to 24, each once, sentence at most 200 characters of plain text, picture with declaration', () => {
   const store = new MemoryContentStore();
   const ok = (advent) => validateContent({ ...SEED_CONTENT, advent });

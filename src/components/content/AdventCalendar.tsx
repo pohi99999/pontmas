@@ -4,13 +4,17 @@
 // not open yet arrives without text and image (src/content/advent.ts), so there is nothing to reveal here.
 // Phone first: 4 columns at 320 px, every window at least 44 px; an open window shows its picture and sentence
 // in a native modal dialog (Escape and the close button close it, the focus returns to the window).
+// The look (Lumen 12-01, Péter 19413, Marveen 9924): Edina's advent pictures, pine green, cream and gold, the
+// numbers in the site's own serif (Fraunces, self-hosted); a closed window is a gift box with a gold ribbon, an open
+// one cream paper, today's a warm gold edge. Still, no blinking: the classes live in globals.css (pm-advent-*), where
+// the soft mode and high contrast tone them down.
 import { useRef, useState } from 'react';
 import { Lock, X } from 'lucide-react';
 import type { AdventWindow } from '@/content/advent';
 
 type OpenWindow = Extract<AdventWindow, { state: 'open' }>;
 
-const tile = 'flex aspect-square w-full flex-col items-center justify-center rounded-2xl border text-center';
+const tile = 'pm-ablak flex aspect-square w-full flex-col items-center justify-center text-center';
 
 export default function AdventCalendar({ windows }: { windows: AdventWindow[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -31,22 +35,22 @@ export default function AdventCalendar({ windows }: { windows: AdventWindow[] })
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => open(w)}
-                className={`${tile} border-blue-700 bg-blue-700 text-white shadow-sm transition-colors hover:bg-blue-800 ${w.today ? 'ring-4 ring-amber-400 ring-offset-2' : ''}`}
+                className={`${tile} ${w.today ? 'pm-ablak--ma' : 'pm-ablak--nyitott'}`}
               >
-                <span aria-hidden="true" className="text-2xl font-black leading-none sm:text-3xl">{w.day}</span>
-                <span aria-hidden="true" className="mt-1 text-[11px] font-bold leading-tight sm:text-xs">{w.today ? 'Mai ablak' : 'Megnyitás'}</span>
+                <span aria-hidden="true" className="pm-ablak__szam pm-ablak__szam--nagy">{w.day}</span>
+                <span aria-hidden="true" className="pm-ablak__felirat">{w.today ? 'Mai ablak' : 'Megnyitás'}</span>
                 <span className="sr-only">{`${w.day}. ablak megnyitása${w.today ? ' (mai ablak)' : ''}`}</span>
               </button>
             ) : w.state === 'soon' ? (
-              <div className={`${tile} border-dashed border-blue-300 bg-blue-50 text-blue-900`}>
-                <span aria-hidden="true" className="text-2xl font-black leading-none sm:text-3xl">{w.day}</span>
-                <span aria-hidden="true" className="mt-1 text-[11px] font-bold leading-tight sm:text-xs">hamarosan</span>
+              <div className={`${tile} pm-ablak--hamarosan`}>
+                <span aria-hidden="true" className="pm-ablak__szam pm-ablak__szam--nagy">{w.day}</span>
+                <span aria-hidden="true" className="pm-ablak__felirat">hamarosan</span>
                 <span className="sr-only">{`${w.day}. ablak, hamarosan`}</span>
               </div>
             ) : (
-              <div className={`${tile} border-slate-200 bg-slate-100 text-slate-700`}>
-                <span aria-hidden="true" className="text-2xl font-black leading-none sm:text-3xl">{w.day}</span>
-                <Lock className="mt-1 h-3.5 w-3.5" aria-hidden="true" />
+              <div className={`${tile} pm-ablak--zart`}>
+                <span aria-hidden="true" className="pm-ablak__szam pm-ablak__szam--kor">{w.day}</span>
+                <Lock className="pm-ablak__lakat" aria-hidden="true" />
                 <span className="sr-only">{`${w.day}. ablak, még zárva`}</span>
               </div>
             )}
@@ -62,16 +66,19 @@ export default function AdventCalendar({ windows }: { windows: AdventWindow[] })
           // a tap on the dark backdrop closes the window too
           if (e.target === dialogRef.current) dialogRef.current?.close();
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/70"
+        className="pm-advent-dialog m-auto w-[calc(100%-2rem)] max-w-lg p-0"
       >
         {shown && (
           <div className="space-y-4 p-4 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <h3 id="advent-ablak-cim" className="text-xl font-black text-blue-950">{shown.day}. ablak</h3>
+              <h3 id="advent-ablak-cim" className="pm-advent-dialog__cim">
+                <span aria-hidden="true" className="pm-ablak__szam pm-ablak__szam--kor">{shown.day}</span>
+                <span>{shown.day}. ablak</span>
+              </h3>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 hover:bg-slate-50"
+                className="pm-advent-dialog__zar inline-flex min-h-11 min-w-11 items-center justify-center rounded-full"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
                 <span className="sr-only">Bezárás</span>
@@ -85,9 +92,9 @@ export default function AdventCalendar({ windows }: { windows: AdventWindow[] })
               width={shown.image.width}
               height={shown.image.height}
               decoding="async"
-              className="h-auto max-h-[60vh] w-full rounded-2xl bg-slate-100 object-contain"
+              className="h-auto max-h-[60vh] w-full rounded-2xl object-contain"
             />
-            <p className="text-lg font-bold leading-snug text-slate-900 sm:text-xl">{shown.text}</p>
+            <p className="pm-advent-dialog__mondat">{shown.text}</p>
           </div>
         )}
       </dialog>

@@ -502,8 +502,11 @@ h2 {
   box-shadow: 0 0 0 3px rgb(236 177 79 / 0.45), 0 0 22px rgb(236 177 79 / 0.35);
 }
 .pm-ablak--ma .pm-ablak__felirat { color: #7a4d00; }
-.pm-ablak--nyitott:focus-visible,
-.pm-ablak--ma:focus-visible { outline: 3px solid #efe2bd; outline-offset: 3px; }
+/* The keyboard ring in cream (Ellenőr 9932): the site's global :focus-visible is navy and !important, 1.77:1 on the
+   pine green; cream is 11:1. !important because the global one is. */
+.pm-advent .pm-ablak:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 3px !important; }
+/* At 320 px a window is about 58 px wide: the labels shrink a little so "hamarosan" stays inside its edge (Ellenőr 9932). */
+@media (max-width: 340px) { .pm-ablak__felirat { font-size: 10px; letter-spacing: 0; } }
 
 /* The window's dialog: the same pine green, the sentence in the serif, as on Edina's pictures. */
 .pm-advent-dialog {
@@ -517,7 +520,7 @@ h2 {
 .pm-advent-dialog__cim { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.375rem; color: #efe2bd; }
 .pm-advent-dialog__zar { border: 1px solid rgb(239 226 189 / 0.6); color: #efe2bd; background: transparent; }
 .pm-advent-dialog__zar:hover { background: rgb(239 226 189 / 0.1); }
-.pm-advent-dialog__zar:focus-visible { outline: 3px solid #efe2bd; outline-offset: 2px; }
+.pm-advent-dialog .pm-advent-dialog__zar:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 2px !important; }
 .pm-advent-dialog__mondat { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.375rem; line-height: 1.35; color: #efe2bd; }
 @media (min-width: 640px) { .pm-advent-dialog__mondat { font-size: 1.625rem; } }
 

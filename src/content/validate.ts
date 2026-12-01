@@ -2,6 +2,9 @@
 // the real check) and in the editor in the browser (so mistakes show before a save is tried).
 // A rejected save changes nothing: the route validates first and writes only a valid whole.
 import {
+  ADVENT_DAYS,
+  ADVENT_DAY_FIELDS,
+  ADVENT_FIELDS,
   BLOB_IMAGE_URL_RE,
   CONTENT_FIELDS,
   DECLARATION_FIELDS,
@@ -10,6 +13,8 @@ import {
   NEWS_FIELDS,
   PROGRAM_CATEGORIES,
   PROGRAM_FIELDS,
+  type AdventCalendar,
+  type AdventDay,
   type ContentImage,
   type NewsItem,
   type ProgramItem,
@@ -231,6 +236,38 @@ function checkProgram(c: Checker, raw: unknown, path: string): ProgramItem {
   return item;
 }
 
+/**
+ * The advent calendar. A day may be saved half done (only a picture, or only the sentence): the public page
+ * opens a window only when both are there (src/content/advent.ts), so an unfinished day stays closed.
+ */
+function checkAdvent(c: Checker, raw: unknown): AdventCalendar {
+  const o = isObj(raw) ? raw : {};
+  if (!isObj(raw)) c.add('advent', 'Az adventi naptár adatai hibásak.');
+  c.keys(o, ADVENT_FIELDS, 'advent');
+  const enabled = c.bool(o, 'enabled', 'advent', 'A naptár bekapcsolása');
+  const list = Array.isArray(o.days) ? o.days : null;
+  if (!list) c.add('advent.days', 'Az adventi napok listája hiányzik.');
+  if (list && list.length > ADVENT_DAYS) c.add('advent.days', `Legfeljebb ${ADVENT_DAYS} nap lehet.`);
+  const seen = new Set<number>();
+  const days = (list ?? []).slice(0, ADVENT_DAYS).map((d, i): AdventDay => {
+    const p = `advent.days[${i}]`;
+    const e = isObj(d) ? d : {};
+    if (!isObj(d)) c.add(p, 'Egy adventi nap adatai hibásak.');
+    c.keys(e, ADVENT_DAY_FIELDS, p);
+    const day = e.day;
+    const n = typeof day === 'number' && Number.isInteger(day) && day >= 1 && day <= ADVENT_DAYS ? day : 0;
+    if (!n) c.add(`${p}.day`, `A nap száma 1 és ${ADVENT_DAYS} között lehet.`);
+    else if (seen.has(n)) c.add(`${p}.day`, `A(z) ${n}. nap kétszer szerepel.`);
+    seen.add(n);
+    const text = c.text(e, 'text', p, { max: LIMITS.adventText, required: false, label: `A(z) ${n || i + 1}. nap mondata` });
+    const out: AdventDay = { day: n, text };
+    const image = c.image(e, p);
+    if (image) out.image = image;
+    return out;
+  });
+  return { enabled, days: days.sort((a, b) => a.day - b.day) };
+}
+
 function uniqueIds(c: Checker, items: { id: string }[], path: string) {
   const seen = new Set<string>();
   items.forEach((it, i) => {
@@ -270,6 +307,7 @@ export function validateContent(raw: unknown, opts: ValidateOptions = {}): Valid
     news: (news ?? []).slice(0, LIMITS.news).map((n, i) => checkNews(c, n, `news[${i}]`)),
     programs: (programs ?? []).slice(0, LIMITS.programs).map((p, i) => checkProgram(c, p, `programs[${i}]`)),
   };
+  if (raw.advent !== undefined && raw.advent !== null) value.advent = checkAdvent(c, raw.advent);
   uniqueIds(c, value.news, 'news');
   uniqueIds(c, value.programs, 'programs');
   return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, value };

@@ -15,17 +15,22 @@ import { FOUNDATION } from '@/lib/foundation';
 import { HomeNewsCard } from '@/components/content/ContentCards';
 import { getPublicContent } from '@/content/publicContent';
 import { homeNews } from '@/content/public';
+import { publicAdvent } from '@/content/advent';
+import AdventCalendar from '@/components/content/AdventCalendar';
 
 // The home page's title and description are the site's own (the layout's); its address is its own.
 export const metadata: Metadata = pageMetadata('/');
 
 // The "Aktuális" block reads the news list (the editor's store, or the seed), like /hirek; the editor's save
-// revalidates this page too (src/lib/editorServer.ts).
-export const revalidate = 3600;
+// revalidates this page too (src/lib/editorServer.ts). 300 s and not 3600 because of the advent calendar: the
+// day's window opens at midnight in Budapest, and the page is rendered again at most five minutes later.
+export const revalidate = 300;
 
 export default async function Home() {
   const { content } = await getPublicContent();
   const hir = homeNews(content.news);
+  // computed on the server at render time: a window that is not open yet sends nothing of its content
+  const advent = publicAdvent(content.advent, new Date());
   const stats = [
     { value: '2015 óta', label: 'Segítjük a családokat', count: { from: 2005, to: 2015, suffix: '' } },
     { value: '40+', label: 'Érintett család hálózatunkban', count: { from: 0, to: 40, suffix: '+' } },
@@ -119,6 +124,23 @@ export default async function Home() {
             Aktuális
           </h2>
           <HomeNewsCard item={hir} />
+        </section>
+      )}
+
+      {/* 2/c. Adventi naptár (Edina 2026-12-01, Marveen 9900): shown from 1 December to 6 January while the editor's
+          switch is on; the windows and what opens when come from publicAdvent(). */}
+      {advent && (
+        <section aria-labelledby="advent-cim" className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="advent-cim" className="eyebrow mb-3">
+            <span className="pont" aria-hidden="true" />
+            Adventi naptár
+          </h2>
+          <p className="mb-5 text-base text-slate-700">
+            {advent.today
+              ? 'December 1-jétől 24-ig minden nap egy új ablak nyílik, a korábbiak később is megnézhetők.'
+              : 'Mind a 24 ablak kinyílt, bármelyik megnézhető.'}
+          </p>
+          <AdventCalendar windows={advent.windows} />
         </section>
       )}
 

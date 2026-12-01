@@ -199,7 +199,9 @@ async function withExistingImages(content: SiteContent, store: ContentStore): Pr
     delete copy.image;
     return copy;
   };
-  return { ...content, news: await Promise.all(content.news.map(check)), programs: await Promise.all(content.programs.map(check)) };
+  const out: SiteContent = { ...content, news: await Promise.all(content.news.map(check)), programs: await Promise.all(content.programs.map(check)) };
+  if (content.advent) out.advent = { ...content.advent, days: await Promise.all(content.advent.days.map(check)) };
+  return out;
 }
 
 export async function handleContentPut(req: Request, deps: EditorDeps): Promise<Response> {

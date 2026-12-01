@@ -62,16 +62,40 @@ export interface ProgramItem {
   image?: ContentImage;
 }
 
+/** One window of the advent calendar (Edina 2026-12-01): a picture and a short sentence. */
+export interface AdventDay {
+  /** 1 to 24. */
+  day: number;
+  text: string;
+  image?: ContentImage;
+}
+
+/**
+ * The advent calendar of the home page. Which windows open is decided by the server from the date in
+ * Budapest (src/content/advent.ts); the stored content only says what is behind each window.
+ */
+export interface AdventCalendar {
+  /** The editor's switch: false hides the whole calendar from the home page. */
+  enabled: boolean;
+  /** At most one entry per day, in any order; a missing day is an empty window. */
+  days: AdventDay[];
+}
+
 export interface SiteContent {
   version: 1;
   /** Set by the store on every save; null for the seed. */
   updatedAt: string | null;
   news: NewsItem[];
   programs: ProgramItem[];
+  /** Optional: content saved before 2026-12-01 has none. */
+  advent?: AdventCalendar;
 }
 
 // The complete list of keys the validator accepts. Anything else is refused.
-export const CONTENT_FIELDS = ['version', 'updatedAt', 'news', 'programs'] as const;
+export const CONTENT_FIELDS = ['version', 'updatedAt', 'news', 'programs', 'advent'] as const;
+export const ADVENT_FIELDS = ['enabled', 'days'] as const;
+export const ADVENT_DAY_FIELDS = ['day', 'text', 'image'] as const;
+export const ADVENT_DAYS = 24;
 export const NEWS_FIELDS = [
   'id', 'publishedAt', 'hidden', 'featured', 'badge', 'title', 'date', 'location', 'speaker',
   'description', 'highlights', 'actionText', 'actionHref', 'googleFormHref', 'image',
@@ -100,6 +124,7 @@ export const LIMITS = {
   news: 100,
   programs: 50,
   imageSide: 1600,
+  adventText: 200,
 } as const;
 
 /** Cache tag of the public content; the save route revalidates it. */

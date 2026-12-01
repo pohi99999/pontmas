@@ -107,13 +107,18 @@ test('the rendered calendar: an open window is a button, a locked one shows no c
   assert.ok(htmlText(html).includes('2. ablak, még zárva'));
 });
 
-test('the home page renders the calendar from publicAdvent() on the server, after the news block, revalidated every 300 s', () => {
+test('the home page renders the calendar from publicAdvent() on the server, as the first section above the hero, revalidated every 300 s', () => {
   const page = fs.readFileSync(path.resolve('src/app/page.tsx'), 'utf8');
   assert.match(page, /export const revalidate = 300;/);
   assert.match(page, /const advent = publicAdvent\(content\.advent, new Date\(\)\);/);
   assert.match(page, /<AdventCalendar windows=\{advent\.windows\} \/>/);
   assert.ok(!/content\.advent\.days/.test(page), 'the raw days never reach the page markup');
-  assert.ok(page.indexOf('aktualis-cim') < page.indexOf('advent-cim'), 'after the "Aktuális" block');
+  // Edina 12-01, Marveen 9929: while shown, the calendar is the first section, above the hero (and its h1), in the
+  // markup too; it is drawn only when publicAdvent() gives it, so without it the page keeps its old order.
+  const ret = page.indexOf('return (');
+  const firstSection = page.indexOf('<section', ret);
+  assert.ok(page.indexOf('{advent && (', ret) < firstSection && page.indexOf('advent-cim', ret) < page.indexOf('<h1', ret), 'the calendar comes before the hero');
+  assert.ok(page.indexOf('advent-cim') < page.indexOf('aktualis-cim'), 'and before the "Aktuális" block');
   const client = fs.readFileSync(path.resolve('src/components/content/AdventCalendar.tsx'), 'utf8');
   assert.ok(!/from '@\/content\/(?:publicContent|store|blobStore)'/.test(client), 'the client component reads no store');
 });

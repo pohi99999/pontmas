@@ -521,6 +521,10 @@ h2 {
 .pm-advent-dialog__zar { border: 1px solid rgb(239 226 189 / 0.6); color: #efe2bd; background: transparent; }
 .pm-advent-dialog__zar:hover { background: rgb(239 226 189 / 0.1); }
 .pm-advent-dialog .pm-advent-dialog__zar:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 2px !important; }
+/* Opened with the keyboard, the dialog itself takes the focus (the browser's own showModal: a screen reader then names
+   the window first). Its ring is cream too, not the site's navy, which on the dark backdrop was hard to see (Ellenőr
+   9945, Marveen 9948); the dialog keeps its own rounded corners. */
+.pm-advent-dialog:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 3px !important; border-radius: 1.5rem; }
 /* The sentence under the picture is a quiet caption (Péter 19437/19440, Marveen 9940): the picture already says it in
    large letters, so this line is smaller, centred, in a festive italic and a softer cream (AA on the green). It stays a
    text for a screen reader and for a picture that does not load. */

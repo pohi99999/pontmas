@@ -144,6 +144,7 @@ test('the look: each state has its own class, the numbers in the serif, no anima
   // The keyboard ring is cream on the green panel, and wins over the site's navy !important ring (Ellenőr 9932).
   assert.match(block, /\.pm-advent \.pm-ablak:focus-visible \{ outline: 3px solid #efe2bd !important;/);
   assert.match(block, /\.pm-advent-dialog \.pm-advent-dialog__zar:focus-visible \{ outline: 3px solid #efe2bd !important;/);
+  assert.match(block, /\.pm-advent-dialog:focus-visible \{ outline: 3px solid #efe2bd !important;/, 'the dialog itself, opened with the keyboard, has the cream ring');
   assert.match(block, /@media \(max-width: 340px\) \{ \.pm-ablak__felirat \{ font-size: 10px;/, 'the labels fit a 320 px window');
   for (const rule of ['.sensory-friendly .pm-ablak--zart', '.sensory-friendly .pm-ablak--ma', '.contrast-high .pm-advent__ag']) {
     assert.ok(block.includes(rule), `${rule} is toned down`);

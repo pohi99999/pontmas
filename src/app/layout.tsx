@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -29,6 +29,12 @@ const fraunces = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+// The advent window's caption (Péter 19437/19440, Marveen 9940): a festive italic for the one line under the picture.
+// next/font hosts the file with the site (no outside request) and, with preload off, the browser fetches it only when
+// that line is drawn, that is when a window is opened: the page itself does not wait for it. Péter chose Cormorant
+// Garamond italic (19443) over a handwriting face; latin-ext carries the Hungarian ő and ű.
+const adventCaption = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weight: "500", style: "italic", display: "swap", preload: false, variable: "--font-advent", fallback: ["Georgia", "serif"] });
+
 // No canonical and no og:url here: a page would inherit them, and every page that forgot its own would name the
 // root as its address (six did, until 2026-11-18). Each page states its own through src/lib/site.ts, and
 // tests/site.test.mjs fails for a page that does not.
@@ -54,7 +60,7 @@ export default function RootLayout({
 
   return (
     // suppressHydrationWarning: THEME_SCRIPT adds the "dark" class before React hydrates (by design)
-    <html lang="hu" className={`scroll-smooth ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="hu" className={`scroll-smooth ${fraunces.variable} ${adventCaption.variable}`} suppressHydrationWarning>
       <head>
         {/* The page has its own dark theme: browsers then do not darken it on their own (review 2026-11-10) */}
         <meta name="color-scheme" content="light dark" />

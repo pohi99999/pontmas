@@ -140,7 +140,7 @@ test('the look: each state has its own class, the numbers in the serif, no anima
   assert.ok(block.length > 100, 'the advent styles are in globals.css');
   assert.ok(!/animation|@keyframes/.test(block), 'nothing in the advent styles moves by itself');
   assert.match(block, /\.pm-ablak__szam \{[^}]*font-family: var\(--font-display\)/, 'the numbers in the serif of the site (Fraunces)');
-  assert.match(block, /\.pm-advent-dialog__mondat \{[^}]*font-family: var\(--font-display\)/, 'the sentence in the serif');
+  // the sentence under the picture has its own caption face since 12-01 evening (the test below)
   // The keyboard ring is cream on the green panel, and wins over the site's navy !important ring (Ellenőr 9932).
   assert.match(block, /\.pm-advent \.pm-ablak:focus-visible \{ outline: 3px solid #efe2bd !important;/);
   assert.match(block, /\.pm-advent-dialog \.pm-advent-dialog__zar:focus-visible \{ outline: 3px solid #efe2bd !important;/);
@@ -151,6 +151,23 @@ test('the look: each state has its own class, the numbers in the serif, no anima
   const page = fs.readFileSync(path.resolve('src/app/page.tsx'), 'utf8');
   assert.match(page, /<img src="\/advent\/fenyoag\.webp" alt="" /, 'the pine branch is decoration (empty alt), a local file');
   assert.ok(fs.existsSync(path.resolve('public/advent/fenyoag.webp')));
+});
+
+// The sentence under the picture is a quiet caption (Péter 19437/19440, his choice 19443): Cormorant Garamond italic,
+// self-hosted by next/font with latin-ext (ő, ű), not preloaded (fetched only when a window is opened), centred, smaller
+// than the window's title, a softer cream; the plain text face in high contrast. The text itself stays.
+test('the window caption: a festive italic, self-hosted, loaded only when used, centred and quiet', () => {
+  const layout = fs.readFileSync(path.resolve('src/app/layout.tsx'), 'utf8');
+  const call = /Cormorant_Garamond\(\{([^}]*)\}\)/.exec(layout)?.[1] ?? '';
+  assert.ok(call, 'the caption font comes from next/font');
+  for (const part of ['"latin-ext"', 'style: "italic"', 'preload: false', 'variable: "--font-advent"']) assert.ok(call.includes(part), part);
+  assert.ok(!/Dancing_Script/.test(layout), 'only the chosen face');
+  const css = fs.readFileSync(path.resolve('src/app/globals.css'), 'utf8');
+  const rule = /\.pm-advent-dialog__mondat \{([^}]*)\}/.exec(css)?.[1] ?? '';
+  for (const part of ['font-family: var(--font-advent)', 'font-style: italic', 'text-align: center', 'color: #d8cba6', 'font-size: 1.0625rem']) assert.ok(rule.includes(part), part);
+  assert.match(css, /\.contrast-high \.pm-advent-dialog__mondat \{[^}]*font-style: normal/);
+  const client = fs.readFileSync(path.resolve('src/components/content/AdventCalendar.tsx'), 'utf8');
+  assert.match(client, /<p className="pm-advent-dialog__mondat">\{shown\.text\}<\/p>/, 'the sentence is still text');
 });
 
 test('validation: days 1 to 24, each once, sentence at most 200 characters of plain text, picture with declaration', () => {

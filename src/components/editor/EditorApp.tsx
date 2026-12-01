@@ -21,6 +21,7 @@ import { HIDDEN_TOGGLE_HINT, HIDDEN_TOGGLE_LABEL, blankNews, blankProgram, saveB
 import { validateNewsItem, validateProgramItem, type ValidationError } from '@/content/validate';
 import { LEZARULT_ESEMENYEK, publicNews } from '@/content/public';
 import { MAX_BYTES, resizeForUpload } from './imageResize';
+import AdventEditor from './AdventEditor';
 
 type Kind = 'news' | 'programs';
 type AnyItem = NewsItem | ProgramItem;
@@ -86,7 +87,7 @@ const inputCls = 'block min-h-11 w-full rounded-xl border border-slate-300 px-3 
 export default function EditorApp({ editor }: { editor: string }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [tab, setTab] = useState<Kind | 'history'>('news');
+  const [tab, setTab] = useState<Kind | 'advent' | 'history'>('news');
   const [editing, setEditing] = useState<Editing | null>(null);
   const [savedDraft, setSavedDraft] = useState<Editing | null>(null);
   const [previewed, setPreviewed] = useState<string | null>(null);
@@ -277,8 +278,8 @@ export default function EditorApp({ editor }: { editor: string }) {
         />
       ) : (
         <>
-          <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Szerkesztendő tartalom">
-            {([['news', 'Hírek'], ['programs', 'Programok'], ['history', 'Előzmények']] as const).map(([id, label]) => (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Szerkesztendő tartalom">
+            {([['news', 'Hírek'], ['programs', 'Programok'], ['advent', 'Adventi naptár'], ['history', 'Előzmények']] as const).map(([id, label]) => (
               <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
                 className={`${btn} px-2 ${tab === id ? 'bg-blue-700 text-white' : 'border border-slate-300 bg-white text-slate-900'}`}>
                 {label}
@@ -301,6 +302,15 @@ export default function EditorApp({ editor }: { editor: string }) {
                 </li>
               ))}
             </ul>
+          ) : tab === 'advent' ? (
+            <AdventEditor
+              advent={data.content.advent}
+              editor={editor}
+              busy={busy}
+              canSave={data.storeConfigured}
+              onSave={(advent, okText) => save({ ...data.content, advent }, okText)}
+              onMessage={setMessage}
+            />
           ) : (
             <div className="space-y-3">
               <button type="button" className={`${btnPrimary} w-full`} disabled={!data.storeConfigured} onClick={() => startEdit(tab, null)}>

@@ -415,3 +415,126 @@ h2 {
 
 .sensory-friendly .pm-egyszazalek { grid-template-columns: minmax(0, 1fr); }
 .sensory-friendly [data-hatter] { display: none; }
+
+/* The advent calendar (Lumen 12-01, Péter 19413, Marveen 9924): Edina's advent pictures, pine green #0d2616, cream
+   #efe2bd and gold #ecb14f, measured from her first picture. The same in the light and the dark theme (like the
+   footer, a dark panel in both). Still: no animation at all; only a colour change on hover, which the soft mode and
+   reduced motion switch off with the rest. The numbers and the sentence are in the site's own serif (Fraunces,
+   self-hosted in src/app/fonts), so nothing new is loaded. */
+.pm-advent {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid rgb(236 177 79 / 0.35);
+  padding: 1.25rem 0.875rem 1rem;
+  color: #efe2bd;
+  background-color: #0d2616;
+  background-image:
+    radial-gradient(120% 80% at 20% 0%, rgb(30 74 46 / 0.55), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgb(236 177 79 / 0.08), transparent 70%);
+}
+@media (min-width: 640px) { .pm-advent { padding: 1.75rem 1.5rem 1.5rem; } }
+.pm-advent__ag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(44%, 250px);
+  height: auto;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(120% 110% at 100% 0%, #000 45%, transparent 78%);
+  mask-image: radial-gradient(120% 110% at 100% 0%, #000 45%, transparent 78%);
+}
+.pm-advent__bevezeto {
+  position: relative;
+  max-width: 60%;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #efe2bd;
+}
+@media (min-width: 640px) { .pm-advent__bevezeto { max-width: 34rem; margin-bottom: 1.5rem; font-size: 1.0625rem; } }
+.pm-advent ol { position: relative; }
+
+.pm-ablak {
+  position: relative;
+  border-radius: 0.9rem;
+  border: 1px solid transparent;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.pm-ablak__szam { font-family: var(--font-display), Georgia, serif; font-weight: 500; line-height: 1; }
+.pm-ablak__szam--nagy { font-size: 1.75rem; }
+@media (min-width: 640px) { .pm-ablak__szam--nagy { font-size: 2.125rem; } }
+.pm-ablak__szam--kor {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 2px solid #ecb14f;
+  background: #0d2616;
+  color: #efe2bd;
+  font-size: 1.125rem;
+}
+@media (min-width: 640px) { .pm-ablak__szam--kor { width: 2.75rem; height: 2.75rem; font-size: 1.375rem; } }
+.pm-ablak__felirat { margin-top: 0.3rem; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.01em; }
+@media (min-width: 640px) { .pm-ablak__felirat { font-size: 0.75rem; } }
+.pm-ablak__lakat { width: 0.8rem; height: 0.8rem; margin-top: 0.25rem; color: #efe2bd; opacity: .85; }
+
+/* A closed window: a gift box, green with a gold ribbon across, the number in a gold ring (as on Edina's pictures). */
+.pm-ablak--zart {
+  border-color: rgb(236 177 79 / 0.45);
+  background-color: #17402b;
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - 4px), rgb(236 177 79 / 0.32) calc(50% - 4px), rgb(236 177 79 / 0.32) calc(50% + 4px), transparent calc(50% + 4px)),
+    linear-gradient(0deg, transparent calc(50% - 4px), rgb(236 177 79 / 0.32) calc(50% - 4px), rgb(236 177 79 / 0.32) calc(50% + 4px), transparent calc(50% + 4px));
+}
+/* Not filled yet, but its day has come. */
+.pm-ablak--hamarosan { border: 1px dashed rgb(239 226 189 / 0.7); background-color: rgb(239 226 189 / 0.06); color: #efe2bd; }
+/* An open window: cream paper, the number in pine green. */
+.pm-ablak--nyitott,
+.pm-ablak--ma { cursor: pointer; background-color: #f6eedb; border-color: #d9c290; color: #0d2616; }
+.pm-ablak--nyitott:hover,
+.pm-ablak--ma:hover { background-color: #fbf6ea; }
+.pm-ablak--nyitott .pm-ablak__felirat { color: #6b4a10; }
+/* Today's window: a warm gold edge, still (a shadow, not a glow that moves). */
+.pm-ablak--ma {
+  border: 2px solid #ecb14f;
+  box-shadow: 0 0 0 3px rgb(236 177 79 / 0.45), 0 0 22px rgb(236 177 79 / 0.35);
+}
+.pm-ablak--ma .pm-ablak__felirat { color: #7a4d00; }
+/* The keyboard ring in cream (Ellenőr 9932): the site's global :focus-visible is navy and !important, 1.77:1 on the
+   pine green; cream is 11:1. !important because the global one is. */
+.pm-advent .pm-ablak:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 3px !important; }
+/* At 320 px a window is about 58 px wide: the labels shrink a little so "hamarosan" stays inside its edge (Ellenőr 9932). */
+@media (max-width: 340px) { .pm-ablak__felirat { font-size: 10px; letter-spacing: 0; } }
+
+/* The window's dialog: the same pine green, the sentence in the serif, as on Edina's pictures. */
+.pm-advent-dialog {
+  border-radius: 1.5rem;
+  border: 1px solid rgb(236 177 79 / 0.45);
+  background-color: #0d2616;
+  color: #efe2bd;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+}
+.pm-advent-dialog::backdrop { background: rgb(3 10 6 / 0.78); }
+.pm-advent-dialog__cim { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.375rem; color: #efe2bd; }
+.pm-advent-dialog__zar { border: 1px solid rgb(239 226 189 / 0.6); color: #efe2bd; background: transparent; }
+.pm-advent-dialog__zar:hover { background: rgb(239 226 189 / 0.1); }
+.pm-advent-dialog .pm-advent-dialog__zar:focus-visible { outline: 3px solid #efe2bd !important; outline-offset: 2px !important; }
+.pm-advent-dialog__mondat { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.375rem; line-height: 1.35; color: #efe2bd; }
+@media (min-width: 640px) { .pm-advent-dialog__mondat { font-size: 1.625rem; } }
+
+/* The soft mode: even quieter. No glow and no ribbon, the branch faint, the light shadows gone. */
+.sensory-friendly .pm-advent { background-image: none; }
+.sensory-friendly .pm-advent__ag { opacity: 0.45; }
+.sensory-friendly .pm-ablak--zart { background-image: none; }
+.sensory-friendly .pm-ablak--ma { box-shadow: none; }
+.sensory-friendly .pm-advent-dialog { box-shadow: none; }
+
+/* High contrast: solid edges, no decoration. */
+.contrast-high .pm-advent { background-image: none; border-color: #efe2bd; }
+.contrast-high .pm-advent__ag { display: none; }
+.contrast-high .pm-ablak--zart { background-image: none; border-color: #efe2bd; }
+.contrast-high .pm-ablak--nyitott,
+.contrast-high .pm-ablak--ma { border: 2px solid #0d2616; box-shadow: 0 0 0 2px #efe2bd; }
+.contrast-high .pm-advent__bevezeto { max-width: none; }

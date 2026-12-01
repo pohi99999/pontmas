@@ -107,15 +107,50 @@ test('the rendered calendar: an open window is a button, a locked one shows no c
   assert.ok(htmlText(html).includes('2. ablak, még zárva'));
 });
 
-test('the home page renders the calendar from publicAdvent() on the server, after the news block, revalidated every 300 s', () => {
+test('the home page renders the calendar from publicAdvent() on the server, as the first section above the hero, revalidated every 300 s', () => {
   const page = fs.readFileSync(path.resolve('src/app/page.tsx'), 'utf8');
   assert.match(page, /export const revalidate = 300;/);
   assert.match(page, /const advent = publicAdvent\(content\.advent, new Date\(\)\);/);
   assert.match(page, /<AdventCalendar windows=\{advent\.windows\} \/>/);
   assert.ok(!/content\.advent\.days/.test(page), 'the raw days never reach the page markup');
-  assert.ok(page.indexOf('aktualis-cim') < page.indexOf('advent-cim'), 'after the "Aktuális" block');
+  // Edina 12-01, Marveen 9929: while shown, the calendar is the first section, above the hero (and its h1), in the
+  // markup too; it is drawn only when publicAdvent() gives it, so without it the page keeps its old order.
+  const ret = page.indexOf('return (');
+  const firstSection = page.indexOf('<section', ret);
+  assert.ok(page.indexOf('{advent && (', ret) < firstSection && page.indexOf('advent-cim', ret) < page.indexOf('<h1', ret), 'the calendar comes before the hero');
+  assert.ok(page.indexOf('advent-cim') < page.indexOf('aktualis-cim'), 'and before the "Aktuális" block');
   const client = fs.readFileSync(path.resolve('src/components/content/AdventCalendar.tsx'), 'utf8');
   assert.ok(!/from '@\/content\/(?:publicContent|store|blobStore)'/.test(client), 'the client component reads no store');
+});
+
+// The look (Lumen 12-01, Péter 19413, Marveen 9924): Edina's colours, the site's serif, still. The classes are the
+// ones the stylesheet styles; the stylesheet has no animation for them, and the soft mode and high contrast tone them down.
+test('the look: each state has its own class, the numbers in the serif, no animation, quieter in the soft mode', () => {
+  const store = new MemoryContentStore();
+  const out = publicAdvent(calendar([day(1, store), day(2, store)]), at('2026-12-02T10:00:00Z'));
+  out.windows[2] = { day: 3, state: 'soon', today: false };
+  const html = renderToStaticMarkup(h(AdventCalendar, { windows: out.windows }));
+  assert.match(html, /data-advent-nap="1"[^>]*>\s*<button[^>]*class="[^"]*pm-ablak--nyitott/);
+  assert.match(html, /data-advent-nap="2"[^>]*>\s*<button[^>]*class="[^"]*pm-ablak--ma/);
+  assert.match(html, /data-advent-nap="3"[^>]*>\s*<div[^>]*class="[^"]*pm-ablak--hamarosan/);
+  assert.match(html, /data-advent-nap="4"[^>]*>\s*<div[^>]*class="[^"]*pm-ablak--zart/);
+  assert.ok(!/bg-blue-|ring-amber/.test(html), 'no trace of the old blue tiles');
+  const css = fs.readFileSync(path.resolve('src/app/globals.css'), 'utf8');
+  const block = css.slice(css.indexOf('.pm-advent {'));
+  assert.ok(block.length > 100, 'the advent styles are in globals.css');
+  assert.ok(!/animation|@keyframes/.test(block), 'nothing in the advent styles moves by itself');
+  assert.match(block, /\.pm-ablak__szam \{[^}]*font-family: var\(--font-display\)/, 'the numbers in the serif of the site (Fraunces)');
+  assert.match(block, /\.pm-advent-dialog__mondat \{[^}]*font-family: var\(--font-display\)/, 'the sentence in the serif');
+  // The keyboard ring is cream on the green panel, and wins over the site's navy !important ring (Ellenőr 9932).
+  assert.match(block, /\.pm-advent \.pm-ablak:focus-visible \{ outline: 3px solid #efe2bd !important;/);
+  assert.match(block, /\.pm-advent-dialog \.pm-advent-dialog__zar:focus-visible \{ outline: 3px solid #efe2bd !important;/);
+  assert.match(block, /@media \(max-width: 340px\) \{ \.pm-ablak__felirat \{ font-size: 10px;/, 'the labels fit a 320 px window');
+  for (const rule of ['.sensory-friendly .pm-ablak--zart', '.sensory-friendly .pm-ablak--ma', '.contrast-high .pm-advent__ag']) {
+    assert.ok(block.includes(rule), `${rule} is toned down`);
+  }
+  const page = fs.readFileSync(path.resolve('src/app/page.tsx'), 'utf8');
+  assert.match(page, /<img src="\/advent\/fenyoag\.webp" alt="" /, 'the pine branch is decoration (empty alt), a local file');
+  assert.ok(fs.existsSync(path.resolve('public/advent/fenyoag.webp')));
 });
 
 test('validation: days 1 to 24, each once, sentence at most 200 characters of plain text, picture with declaration', () => {

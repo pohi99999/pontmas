@@ -40,6 +40,31 @@ export default async function Home() {
   return (
     <div className="flex flex-col gap-16 md:gap-24 pb-20">
       
+      {/* 0. Adventi naptár (Edina 2026-12-01, Marveen 9900): shown from 1 December to 6 January while the editor's
+          switch is on; the windows and what opens when come from publicAdvent(). While it is shown it is the page's
+          FIRST section, above the hero (Edina 12-01 16:4x, Péter, Marveen 9929), first in the markup too, so what is
+          seen first is also what a keyboard and a screen reader meet first. Without it the page is as before. */}
+      {advent && (
+        <section aria-labelledby="advent-cim" className="container mx-auto px-4 pt-8 sm:px-6 md:pt-12 lg:px-8">
+          <h2 id="advent-cim" className="eyebrow mb-3">
+            <span className="pont" aria-hidden="true" />
+            Adventi naptár
+          </h2>
+          {/* The calendar's own panel in Edina's colours (Lumen 12-01, Péter 19413): the pine branch is cut from her
+              first advent picture (public/advent/fenyoag.webp), decoration only. */}
+          <div className="pm-advent">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/advent/fenyoag.webp" alt="" width={480} height={361} decoding="async" className="pm-advent__ag" />
+            <p className="pm-advent__bevezeto">
+              {advent.today
+                ? 'December 1-jétől 24-ig minden nap egy új ablak nyílik, a korábbiak később is megnézhetők.'
+                : 'Mind a 24 ablak kinyílt, bármelyik megnézhető.'}
+            </p>
+            <AdventCalendar windows={advent.windows} />
+          </div>
+        </section>
+      )}
+
       {/* 1. Hero: the logo's sphere is a window to a photo from the summer camp (#26, with consent);
           the facts follow as a navy band, attached to the hero (review 2026-11-10). */}
       <section>
@@ -124,23 +149,6 @@ export default async function Home() {
             Aktuális
           </h2>
           <HomeNewsCard item={hir} />
-        </section>
-      )}
-
-      {/* 2/c. Adventi naptár (Edina 2026-12-01, Marveen 9900): shown from 1 December to 6 January while the editor's
-          switch is on; the windows and what opens when come from publicAdvent(). */}
-      {advent && (
-        <section aria-labelledby="advent-cim" className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="advent-cim" className="eyebrow mb-3">
-            <span className="pont" aria-hidden="true" />
-            Adventi naptár
-          </h2>
-          <p className="mb-5 text-base text-slate-700">
-            {advent.today
-              ? 'December 1-jétől 24-ig minden nap egy új ablak nyílik, a korábbiak később is megnézhetők.'
-              : 'Mind a 24 ablak kinyílt, bármelyik megnézhető.'}
-          </p>
-          <AdventCalendar windows={advent.windows} />
         </section>
       )}
 

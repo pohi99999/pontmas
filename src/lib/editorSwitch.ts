@@ -2,7 +2,10 @@
 // editor, she sends updates by e-mail, so the editor is off unless EDITOR_ENABLED is set to exactly "1" in the
 // environment. Off means: /szerkeszto, its login page and every /api/szerkeszto/* route answer 404, as if they
 // did not exist. To turn it back on: set EDITOR_ENABLED=1 for Production in Vercel and redeploy; nothing else
-// changes (the store, the editor's code and its tests stay as they were).
+// changes (the store, the editor's code and its tests stay as they were), EXCEPT the privacy notice: its section
+// on the editors (login link, session cookie, login brake, draft, change notice) was taken out while the editor is
+// off (Péter 19927), so it has to be put back first (git history of src/app/adatkezeles/page.tsx, section
+// "5. A weboldal szerkesztői"), with the Resend row's editor mails. tests/legal.test.mjs fails until then.
 //
 // The public pages do not depend on this switch: their news and programs come from the seed either way, and the
 // advent calendar from the store (src/content/public.ts publicSiteContent).

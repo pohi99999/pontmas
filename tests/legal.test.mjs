@@ -43,31 +43,27 @@ test('the privacy notice states only what the site measurably does', async () =>
   for (const w of [FOUNDATION.name, FOUNDATION.taxNumber, FOUNDATION.phone, FOUNDATION.registrationNumber, ADDRESS_LINE]) assert.ok(text.includes(w), w);
 });
 
-// The notice's sentences about the site are tied to the code they describe (review of #60): when the code changes, one
-// of these fails and names the sentence to rewrite. Before, the text could say 15 minutes while the code said 20.
-test('what the notice says about the editors is what the code does', async () => {
+// The notice's sentences about the site are tied to the code they describe (review of #60). Since 2026-12-04 the
+// editor is off (src/lib/editorSwitch.ts, Péter 19919) and its section is out of the notice (Péter 19927): the notice
+// must not describe an editor that does not run, and the editor must stay off by default while the section is out.
+// Turning the editor back on means putting the section back (git history of src/app/adatkezeles/page.tsx).
+test('the editor is off, so the notice describes no editor; its sections are numbered 1 to 7 without a gap', async () => {
   const fs = await import('node:fs');
-  const text = visibleText(await renderHtml('app/adatkezeles/page.tsx'));
+  const html = await renderHtml('app/adatkezeles/page.tsx');
+  const text = visibleText(html);
   const read = (f) => fs.readFileSync(f, 'utf8');
-  // the two times are the code's own constants
-  const { LOGIN_TOKEN_TTL_MS, SESSION_TTL_MS } = await src('lib/editorAuth.ts');
-  assert.ok(text.includes(`egy ${LOGIN_TOKEN_TTL_MS / 60_000} percig érvényes linket`), 'the login link\'s minutes');
-  assert.ok(text.includes(`egy ${SESSION_TTL_MS / 3_600_000} óráig érvényes`), 'the session cookie\'s hours');
-  // the login brake keeps the IP address and the e-mail address in memory, for an hour at most
-  const api = read('src/lib/editorApi.ts');
-  assert.match(api, /loginIp: createRateLimiter\(10 \* 60_000, 5\)/);
-  assert.match(api, /loginAddress: createRateLimiter\(60 \* 60_000, 3\)/);
-  assert.match(api, /x-forwarded-for/);
-  assert.ok(text.includes('a kérés IP-címét és a megadott e-mail-címet legfeljebb egy óráig a memóriájában tartja'));
-  // the draft in the editor's own browser
-  assert.match(read('src/components/editor/EditorApp.tsx'), /localStorage\.setItem\(DRAFT_KEY/);
-  assert.ok(text.includes('a félbehagyott szerkesztést a szerkesztő saját böngészője tárolja (localStorage)'));
-  // the change notice: who, what, when, and the image's address
-  const mail = read('src/lib/editorMail.ts');
-  for (const line of ['`Ki: ${info.editor}`', '`Mi: ${info.summary}`', '`Mikor: ${formatBudapest(info.at)}`', '`Kép: ${info.imageUrl}`']) assert.ok(mail.includes(line), line);
-  assert.ok(text.includes('ki végezte, mi változott, mikor, és képfeltöltésnél a kép címe'));
-  assert.ok(text.includes('a szerkesztői változás-értesítők e-mailes kézbesítése'), 'the processors\' table names the change notices');
-  // the photo declaration is recorded with who and when
+  const { editorEnabled } = await src('lib/editorSwitch.ts');
+  assert.equal(editorEnabled({}), false, 'the editor is off by default: the notice has no section on it');
+  for (const gone of ['A weboldal szerkesztői', 'percig érvényes linket', 'óráig érvényes', 'Belépési fék',
+    'a félbehagyott szerkesztést a szerkesztő saját böngészője tárolja', 'Értesítés a változásról',
+    'szerkesztői belépőlinkek', 'szerkesztői változás-értesítők'])
+    assert.ok(!text.includes(gone), `the notice still describes the editor: ${gone}`);
+  assert.ok(!read('src/app/adatkezeles/page.tsx').includes('lib/editorAuth'), 'the notice no longer reads the editor\'s times');
+  const titles = [...html.matchAll(/<h2[^>]*>(\d+)\. /g)].map((m) => Number(m[1]));
+  assert.deepEqual(titles, [1, 2, 3, 4, 5, 6, 7], 'section numbers');
+  // the processors' table: Resend delivers the contact messages, nothing for an editor
+  assert.ok(text.includes('a kapcsolati üzenetek e-mailes kézbesítése'));
+  // the photo rule stays (section 4): a picture shows only with the declaration, recorded with who and when
   assert.deepEqual([...(await src('content/types.ts')).DECLARATION_FIELDS], ['declaredBy', 'at']);
   assert.ok(text.includes('a nyilatkozó szerkesztő megjelölésével és az időponttal együtt rögzítjük'));
 });

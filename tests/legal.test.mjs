@@ -102,9 +102,14 @@ test('what the notice says about a visitor is what the code does', async () => {
 test('what was not read from a source is marked, not stated', async () => {
   const html = await renderHtml('app/adatkezeles/page.tsx');
   const text = visibleText(html);
-  // still open on 2026-12-04: whether the team has Observability Plus (the log's retention depends on it)
-  for (const open of ['Be van-e kapcsolva a Vercel-csapatban az Observability Plus kiegészítő?'])
-    assert.ok(text.includes(`[KÉRDÉS] ${open}`), `not marked as open: ${open}`);
+  // still open on 2026-12-04: whether the team has Observability Plus (the log's retention depends on it), and whether
+  // the log holds the visitor's IP address (Vercel's log-details table does not list it; Marveen 10344)
+  const open = ['Tartalmazza-e a napló a látogató IP-címét?', 'Be van-e kapcsolva a Vercel-csapatban az Observability Plus kiegészítő?'];
+  for (const o of open) assert.ok(text.includes(`[KÉRDÉS] ${o}`), `not marked as open: ${o}`);
+  // and these two are ALL that is still asked: a filled point must not quietly keep or regain a [KÉRDÉS]
+  assert.equal(html.split('<strong>[KÉRDÉS]</strong>').length - 1, open.length, 'the number of open [KÉRDÉS] markers');
+  // the IP address is not stated as a fact in the log's list
+  assert.ok(!text.includes('a kérés IP-címe'), 'the IP address is stated, but it was not read from a source');
   // the e-mail retention is the operator's decision (Telegram 19720), not the foundation's yet: it stays marked
   assert.ok(text.includes('az e-mailt az alapítvány postafiókjában 2 évig őrizzük. [JOGI ÁTNÉZÉS] A 2 év az üzemeltető döntése'));
 });

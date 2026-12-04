@@ -68,9 +68,9 @@ export default function AdatkezelesPage() {
           <Section id="latogatas" title="2. A weboldal látogatása">
             {/* measured: the site runs on Vercel (project "pontmas", functions in iad1); no analytics package
                 in package.json; no cookie set for visitors (the only cookie is the editor's, section 5).
-                The log's fields and retention: https://vercel.com/docs/logs/runtime, read 2026-12-04 ("Log details" table;
-                the IP address from "The filter works by matching your IP address and User Agent against incoming
-                requests"; "Runtime logs are stored with the following observability limits": Pro 1 day, Pro with
+                The log's fields and retention: https://vercel.com/docs/logs/runtime, read 2026-12-04 ("Log details" table,
+                which does not list the IP address, so that one is asked, not stated (Marveen 10344);
+                "Runtime logs are stored with the following observability limits": Pro 1 day, Pro with
                 Observability Plus 30 days). The team's plan is "pro" (Vercel API /v2/teams, 2026-12-04).
                 Web Analytics and Speed Insights: Vercel API /v9/projects/pontmas, 2026-12-04: neither has an "enabledAt"
                 (and Speed Insights "hasData": false), while the projects that do have Web Analytics on (pohankaestarsa,
@@ -78,8 +78,11 @@ export default function AdatkezelesPage() {
             <p>
               A weboldalt a Vercel Inc. tárhelyszolgáltató szerverei szolgálják ki. A szerver minden kérésnél
               műszaki naplót vezet; a Vercel leírása szerint ebben a kérés módja, a kért oldal és a keresési paraméterei, az
-              időpont, a válasz állapotkódja, a böngésző azonosítója (user agent), a kiszolgáló régió és a kérés IP-címe
-              szerepel. Ez a biztonságos működéshez és a hibák felderítéséhez kell. A naplót mi nem kapcsoljuk össze más
+              időpont, a válasz állapotkódja, a böngésző azonosítója (user agent) és a kiszolgáló régió szerepel.
+              <Review kind="kerdes">
+                Tartalmazza-e a napló a látogató IP-címét? A Vercel napló-részleteinek táblázata nem sorolja fel.
+              </Review>
+              {' '}Ez a biztonságos működéshez és a hibák felderítéséhez kell. A naplót mi nem kapcsoljuk össze más
               adattal, és nem használjuk látogatottság mérésére. A Vercel leírása szerint ezt a naplót a mi csomagunkban
               (Pro) 1 napig tárolja, az Observability Plus kiegészítővel 30 napig.
               <Review kind="kerdes">

@@ -40,6 +40,8 @@ const adventCaption = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weig
 // tests/site.test.mjs fails for a page that does not.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Google Search Console ownership of the site URL-prefix property (HTML-tag method, 2026-12-04).
+  verification: { google: 'Su_PejEsVV-7ywVbFgYR56PvMuo5W1eyr3R0fbJPg1E' },
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   openGraph: {

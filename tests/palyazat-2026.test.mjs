@@ -79,6 +79,11 @@ test('the banner card renders her paragraphs, her bold parts and the picture who
     // the two closing lines stay one paragraph with a line break, as in the mail
     assert.match(html, /Elnyert támogatás: [0-9 ]+ Ft<\/strong><br\/><strong[^>]*>Megvalósítás időszaka:/, it.id);
     assert.ok(html.includes(`src="${meg.HIR_PLAKAT.get(it.id).src}"`) && !/aspect-\[|object-cover/.test(html.match(/<img[^>]*data-plakat[^>]*>/)[0]), it.id);
+    // Péter 19899: from 768 px the picture stands vertically centred beside the text, not at its top; on phones the
+    // grid is off, so picture and text stay one under the other
+    const grid = html.match(/<div class="([^"]*md:grid [^"]*)">/)[1].split(' ');
+    assert.ok(grid.includes('md:items-center') && !grid.includes('md:items-start'), `${it.id}: ${grid.join(' ')}`);
+    assert.ok(!grid.includes('grid') && !grid.some((c) => /^items-/.test(c)), 'no grid and no alignment below 768 px');
   }
 });
 

@@ -3,7 +3,7 @@
 // page then shows the seed, and the next render tries the store again.
 import { unstable_cache } from 'next/cache';
 import { createContentStore } from './createStore';
-import { readContentSafely } from './public';
+import { publicSiteContent, readContentSafely } from './public';
 import { CONTENT_TAG } from './types';
 
 const readCached = unstable_cache(
@@ -19,7 +19,8 @@ const readCached = unstable_cache(
   { tags: [CONTENT_TAG] },
 );
 
-export function getPublicContent() {
+/** The news and programs of the seed, the advent calendar of the store (publicSiteContent). */
+export async function getPublicContent() {
   const configured = !!process.env.BLOB_CONTENT_READ_WRITE_TOKEN?.trim();
-  return readContentSafely(() => readCached(configured));
+  return publicSiteContent(await readContentSafely(() => readCached(configured)));
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
+import { editorEnabled } from "@/lib/editorSwitch";
 import EditorApp from "@/components/editor/EditorApp";
 import LoginForm from "@/components/editor/LoginForm";
 import { SESSION_COOKIE, parseAllowList, secretUsable, verifySessionValue } from "@/lib/editorAuth";
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function SzerkesztoPage() {
+  if (!editorEnabled()) notFound();
   const secret = process.env.EDITOR_SESSION_SECRET;
   const enabled = secretUsable(secret);
   const editor = await loggedInEditor(secret);

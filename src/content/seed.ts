@@ -6,6 +6,43 @@
 import type { NewsItem, ProgramItem, SiteContent } from './types';
 
 export const SEED_NEWS: NewsItem[] = [
+    // Edina 2026-12-04 12:50 (Gmail 1a240e43a135f9c5, "Nyertes pályázatok FOF 2026": "Mehet ki a weboldalra.";
+    // Marveen 10376, Péter GO Telegram 19878): her title and text verbatim (the e-mail's line wraps joined, her
+    // paragraphs and the closing two lines kept); the bold parts and the picture she attached are in hirMegjelenes.ts.
+    // She wrote that both applications won, but sent the text of this one only: the other is not on the site.
+    {
+      id: "fof2026-nyertes-palyazat",
+      publishedAt: "2026-12-04",
+      hidden: false,
+      featured: true,
+      badge: "Hír • Nyertes pályázat",
+      title: "3 808 000 Ft támogatást nyert a PontMás Alapítvány",
+      date: "2026. december 4.",
+      location: "",
+      speaker: "",
+      description: "Örömmel osztjuk meg a hírt, hogy a PontMás Vas Megyei Autista Gyermekekért Alapítvány pályázata kedvező elbírálásban részesült a FOF2026 programban.\n\nAz „Autizmusspecifikus családtámogatás és időszakos otthoni felügyelet Vas megyében” című programunk megvalósítására 3 808 000 Ft támogatást nyertünk.\n\nA 2027 márciusától december végéig megvalósuló program célja, hogy az autista gyermekeket, fiatalokat és családjaikat a mindennapokban is használható, személyre szabott segítséggel támogassuk.\n\nA tervezett szolgáltatások között autizmusspecifikus családtámogatás, gyakorlati segítségnyújtás, valamint időszakos otthoni felügyelet is szerepel. Ez utóbbi különösen fontos lehet azoknak a családoknak, ahol a szülők számára már néhány óra tehermentesítés is valódi segítséget jelent.\n\nA következő hónapokban részletesen is bemutatjuk majd az induló szolgáltatásokat, az igénybevétel lehetőségeit és a jelentkezés módját.\n\nNagyon örülünk annak, hogy egy újabb lépéssel közelebb kerülhetünk ahhoz, hogy Vas megyében az autista emberek és családjaik számára több helyben elérhető, valódi szükségletekre épülő segítség legyen elérhető.\n\nElnyert támogatás: 3 808 000 Ft\nMegvalósítás időszaka: 2027. március 1. – december 31.",
+      highlights: [],
+      actionText: "",
+      actionHref: "",
+    },
+    // Edina 2026-12-04 12:55 (Gmail 1a240e9206d2b2c0, "Másik nyertes pályázat"; Marveen 10380): her second winning
+    // application, the same way as the one above: title and text verbatim (line wraps joined, paragraphs and the two
+    // bold closing lines kept). Her signature (name, phone, address, tax number) is left out, as in the item above.
+    {
+      id: "szulo2026-nyertes-palyazat",
+      publishedAt: "2026-12-04",
+      hidden: false,
+      featured: true,
+      badge: "Hír • Nyertes pályázat",
+      title: "700 000 Ft támogatást nyert a PontMás Alapítvány szülősegítő szolgáltatások elindítására",
+      date: "2026. december 4.",
+      location: "",
+      speaker: "",
+      description: "Újabb örömhírt oszthatunk meg: a PontMás Vas Megyei Autista Gyermekekért Alapítvány pályázata a SZÜLŐ2026 programban is kedvező elbírálásban részesült.\n\nA „Szülősegítő központ kialakítása és családtámogató szolgáltatások elindítása Szombathelyen” című programunk megvalósítására 700 000 Ft támogatást nyertünk.\n\nA 2027 áprilisától december végéig megvalósuló program célja, hogy a hozzánk forduló szülők ne maradjanak egyedül a diagnózis után, a mindennapi nehézségekben vagy egy-egy nehezebb élethelyzetben.\n\nA tervezett szolgáltatások keretében szeretnénk személyes fogadási lehetőséget biztosítani, segítséget nyújtani a családoknak a szolgáltatások, támogatások és szakemberek közötti eligazodásban, valamint pszichológus és gyógypedagógus bevonásával szakmai támogatást is elérhetővé tenni.\n\nFontos célunk az is, hogy a szülők számára ne csak információt, hanem valódi kapcsolódási és támogató lehetőséget teremtsünk.\n\nEz a támogatás egy fontos lépés afelé, hogy Szombathelyen egy olyan szülősegítő szolgáltatás épülhessen tovább, ahová kérdésekkel, bizonytalansággal vagy nehéz élethelyzetben is bizalommal lehet fordulni.\n\nElnyert támogatás: 700 000 Ft\nMegvalósítás időszaka: 2027. április 1. – december 31.\n\nA program részleteiről és az igénybe vehető szolgáltatásokról a későbbiekben folyamatosan tájékoztatást adunk.",
+      highlights: [],
+      actionText: "",
+      actionHref: "",
+    },
     // Edina 2026-11-26 (Marveen 9386, Péter 18477): her text verbatim (the e-mail's line wraps joined, her
     // paragraphs kept); the bold parts and the poster are in hirMegjelenes.ts. Her signature's phone number,
     // address and tax number are left out: they never go into the editable content (types.ts).

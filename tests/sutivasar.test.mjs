@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { src } from './helpers/load.mjs';
 import { htmlText, inOrder } from './helpers/fixtures.mjs';
-import { MAIN_NEWS } from './fixtures/main-items.mjs';
+import { ADDED_NEWS_IDS, MAIN_NEWS } from './fixtures/main-items.mjs';
 
 const { renderToStaticMarkup } = await import('react-dom/server');
 const { createElement: h } = await import('react');
@@ -28,8 +28,9 @@ const EDINA = [
   '*Rumi Edina*\nPontMás Vas Megyei Autista Gyermekekért Alapítvány',
 ];
 
-test('the item: first, the banner, her title and text verbatim, her bold parts exactly', () => {
-  assert.equal(SEED_NEWS[0].id, ID, 'the newest first');
+test('the item: after the two grant news of 12-04, featured, her title and text verbatim, her bold parts exactly', () => {
+  // newest first: the two grant news of 2026-12-04 (tests/palyazat-2026.test.mjs) came after it
+  assert.deepEqual(SEED_NEWS.slice(0, 3).map((n) => n.id), ['fof2026-nyertes-palyazat', 'szulo2026-nyertes-palyazat', ID]);
   assert.equal(item.featured, true);
   assert.equal(item.hidden, false);
   assert.equal(item.publishedAt, '2026-11-26');
@@ -39,7 +40,8 @@ test('the item: first, the banner, her title and text verbatim, her bold parts e
   assert.deepEqual([...meg.HIR_KIEMELES.get(ID)], bold);
   // her signature's phone, the foundation's address and the tax number stay out of the editable content
   for (const s of ['+36209698715', '20 969', 'Váci M.', '18654996']) assert.ok(!JSON.stringify(item).includes(s), s);
-  assert.equal(SEED_NEWS.filter((n) => !n.hidden).find((n) => n.featured).id, ID, 'the first visible featured item: the banner');
+  // since 12-04 the grant news is the /hirek banner; the cake sale stays featured, so the home page still shows it
+  assert.ok(SEED_NEWS.filter((n) => !n.hidden && n.featured).some((n) => n.id === ID), 'still featured');
 });
 
 test('the banner: her badge, seven paragraphs, five bold parts, the poster whole beside the text', () => {
@@ -76,7 +78,7 @@ test('the poster files: plain lossy WebP, small, the source ratio, the size the 
 });
 
 test("main's cards render the same markup as before: one plain <p>, no bold, no poster", () => {
-  for (const n of SEED_NEWS.filter((x) => x.id !== ID)) {
+  for (const n of SEED_NEWS.filter((x) => !ADDED_NEWS_IDS.has(x.id))) {
     const html = renderToStaticMarkup(h(cards.NewsCard, { item: n }));
     assert.ok(html.includes(`<p class="text-sm text-slate-600 leading-relaxed">${n.description.replaceAll('"', '&quot;')}</p>`) ||
       html.includes(`<p class="text-sm text-slate-600 leading-relaxed">${n.description}</p>`), n.id);
@@ -85,10 +87,14 @@ test("main's cards render the same markup as before: one plain <p>, no bold, no 
   assert.deepEqual(meg.descriptionBlocks('Egy sor, csillag *nélkül*.'), [[[{ text: 'Egy sor, csillag *nélkül*.', bold: false }]]], 'stars are not markup');
 });
 
-test('/hirek: the cake sale is the banner above the cards of main', async () => {
+test('/hirek: since 12-04 the cake sale is a card with its poster, after the grant news and above the cards of main', async () => {
   delete process.env.BLOB_READ_WRITE_TOKEN; delete process.env.BLOB_CONTENT_READ_WRITE_TOKEN;
   const html = renderToStaticMarkup(await (await src('app/hirek/page.tsx')).default());
   const text = htmlText(html);
-  inOrder(assert, text, [item.badge, item.date, item.title, 'Rumi Edina', 'További híreink és beszámolóink', MAIN_NEWS[1].title]);
-  assert.equal((html.match(/<article/g) ?? []).length, MAIN_NEWS.length, 'the banner is not a card; main keeps its cards');
+  const szulo = SEED_NEWS.find((n) => n.id === 'szulo2026-nyertes-palyazat');
+  inOrder(assert, text, [SEED_NEWS[0].title, 'További híreink és beszámolóink', szulo.title, item.badge, item.date, item.title, 'Rumi Edina', MAIN_NEWS[1].title]);
+  const card = (html.match(/<article[\s\S]*?<\/article>/g) ?? []).find((c) => htmlText(c).includes(item.title));
+  assert.ok(card, 'the cake sale is a card');
+  assert.ok(card.includes(`src="${meg.HIR_PLAKAT.get(ID).src}"`), 'the card shows her poster');
+  assert.equal((html.match(/<article/g) ?? []).length, MAIN_NEWS.length + 2, 'the banner is not a card; the cake sale and the second grant news are');
 });

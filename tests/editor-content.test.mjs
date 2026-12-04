@@ -64,9 +64,12 @@ test('/hirek with no store renders exactly the item texts of main; the ended 202
   assert.ok(!text.includes(first.actionText) && !html.includes(`href="${first.actionHref}"`) && !html.includes(first.googleFormHref));
   inOrder(assert, text, rest.flatMap((n) => [n.badge, n.date, n.title, n.description, ...n.highlights, n.actionText]));
   for (const n of rest) assert.ok(html.includes(`href="${n.actionHref}"`), n.actionHref);
-  assert.equal((html.match(/<article/g) ?? []).length, MAIN_NEWS.length, 'one card per item, the ended one included');
+  // one card per item, the ended one included; of the items added since main, the first is the banner, the
+  // others are cards ahead of main's
+  assert.equal((html.match(/<article/g) ?? []).length, MAIN_NEWS.length + ADDED_NEWS_IDS.size - 1, 'one card per item');
   // no image in the cards of main; the page's header has its photo since L2, so the cards are looked at, not the page
-  const cards = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
+  const added = seed.SEED_NEWS.filter((n) => ADDED_NEWS_IDS.has(n.id)).map((n) => n.title);
+  const cards = (html.match(/<article[\s\S]*?<\/article>/g) ?? []).filter((c) => !added.some((t) => htmlText(c).includes(t)));
   assert.equal(cards.length, MAIN_NEWS.length);
   for (const card of cards) assert.ok(!card.includes('<img'), 'no image in a card on main');
 });
@@ -131,8 +134,8 @@ test('the protected data stays in the code and is not part of the editable seed'
 });
 
 test('an image renders only with the child photo declaration, as a plain lazy <img>', () => {
-  const draft = { ...seed.SEED_NEWS[1], image: imageFor(null, { declared: false }) };
-  const declared = { ...seed.SEED_NEWS[1], image: imageFor(null) };
+  const draft = { ...seed.SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: imageFor(null, { declared: false }) };
+  const declared = { ...seed.SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: imageFor(null) };
   const foreign = { ...declared, image: { ...declared.image, url: 'https://example.org/media/abcdefghijklmnopqrstuv.jpg' } };
   for (const C of [cards.NewsCard, cards.NewsFeaturedCard]) {
     assert.ok(!renderToStaticMarkup(h(C, { item: draft })).includes('<img'), 'draft image not rendered');

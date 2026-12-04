@@ -14,18 +14,18 @@ const { NewsCard } = await src('components/content/ContentCards.tsx');
 const read = (f) => fs.readFileSync(f, 'utf8');
 
 test('a news card without a photo opens with the calm brand band; with a photo there is no band', () => {
-  const plain = renderToStaticMarkup(h(NewsCard, { item: { ...seed.SEED_NEWS[1], image: undefined } }));
+  const plain = renderToStaticMarkup(h(NewsCard, { item: { ...seed.SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: undefined } }));
   assert.match(plain, /<div data-kartya-sav="true" aria-hidden="true" class="pm-kartya-sav [^"]*">(<span class="lufi"[^>]*><\/span>){3}<\/div>/);
   // a draft photo (no child photo declaration) is not shown, so the card gets the band
-  const draft = renderToStaticMarkup(h(NewsCard, { item: { ...seed.SEED_NEWS[1], image: imageFor(null, { declared: false }) } }));
+  const draft = renderToStaticMarkup(h(NewsCard, { item: { ...seed.SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: imageFor(null, { declared: false }) } }));
   assert.ok(draft.includes('data-kartya-sav') && !draft.includes('<img'));
-  const photo = renderToStaticMarkup(h(NewsCard, { item: { ...seed.SEED_NEWS[1], image: imageFor(null) } }));
+  const photo = renderToStaticMarkup(h(NewsCard, { item: { ...seed.SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: imageFor(null) } }));
   assert.ok(photo.includes('<img') && !photo.includes('data-kartya-sav'));
   assert.match(read('src/app/globals.css'), /\.pm-kartya-sav \{ background: linear-gradient\(120deg, var\(--color-blue-50\) 0%, var\(--color-blue-100\) 100%\); \}/);
 });
 
 test('card titles: hyphenation only on phones, balanced lines from 768 px', () => {
-  const card = renderToStaticMarkup(h(NewsCard, { item: seed.SEED_NEWS[1] }));
+  const card = renderToStaticMarkup(h(NewsCard, { item: seed.SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26') }));
   const h3 = card.match(/<h3 class="([^"]*)"/)[1].split(' ');
   assert.ok(h3.includes('max-md:hyphens-auto') && h3.includes('md:text-balance') && h3.includes('break-words'));
   assert.ok(!h3.includes('hyphens-auto'), 'no hyphenation at every width');

@@ -68,7 +68,8 @@ export function NewsPosterView({ poster, className = '' }: { poster: NewsPoster;
   );
 }
 
-/** The large banner of /hirek (on main: newsItems[0]). With a poster: the poster beside the text from 768 px. */
+/** The large banner of /hirek (on main: newsItems[0]). With a poster: the poster beside the text from 768 px,
+ *  vertically centred on it (Péter 19899: a long text left the picture hanging at the top). */
 export function NewsFeaturedCard({ item }: { item: NewsItem }) {
   const poster = HIR_PLAKAT.get(item.id);
   const body = <NewsFeaturedBody item={item} />;
@@ -81,7 +82,7 @@ export function NewsFeaturedCard({ item }: { item: NewsItem }) {
     );
   }
   return (
-    <div className="rounded-[2.5rem] bg-blue-50 p-6 sm:p-8 md:p-12 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:items-start">
+    <div className="rounded-[2.5rem] bg-blue-50 p-6 sm:p-8 md:p-12 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:items-center">
       <div className="mx-auto mb-6 max-w-[420px] md:mb-0 md:max-w-none">
         <NewsPosterView poster={poster} />
       </div>

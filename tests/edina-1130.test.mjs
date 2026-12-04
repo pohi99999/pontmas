@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { src } from './helpers/load.mjs';
 import { renderHtml, visibleText } from './helpers/render.mjs';
 
-const { homeNews, newsExcerpt, programTopic, splitNews } = await src('content/public.ts');
+const { homeNews, homeNewsList, newsExcerpt, programTopic, splitNews } = await src('content/public.ts');
 const { SEED_NEWS, SEED_PROGRAMS } = await src('content/seed.ts');
 const { TOPICS } = await src('lib/contact.ts');
 const { FOUNDATION } = await src('lib/foundation.ts');
@@ -14,8 +14,14 @@ const item = (over) => ({ ...SEED_NEWS[0], featured: false, hidden: false, ...ov
 
 // 3) the home page shows the current news item, taken from the list
 test('homeNews: the /hirek banner item first, else the newest current one, else nothing', () => {
-  assert.equal(homeNews(SEED_NEWS)?.id, 'sutivasar-2026-12-19', 'today: the cake sale, the banner of /hirek');
+  // today (Marveen 10380): the two grant news and the cake sale, in list order; the first is the /hirek banner
+  assert.deepEqual(homeNewsList(SEED_NEWS).map((n) => n.id), ['fof2026-nyertes-palyazat', 'szulo2026-nyertes-palyazat', 'sutivasar-2026-12-19']);
+  assert.equal(homeNews(SEED_NEWS)?.id, 'fof2026-nyertes-palyazat');
   assert.equal(homeNews(SEED_NEWS)?.id, splitNews(SEED_NEWS).featured?.id, 'the same item as the /hirek banner');
+  // at most three featured items, in list order; a hidden or ended one is never among them
+  const f = (id) => item({ id, featured: true });
+  assert.deepEqual(homeNewsList([f('1'), f('2'), f('3'), f('4')]).map((n) => n.id), ['1', '2', '3']);
+  assert.deepEqual(homeNewsList([f('1'), item({ id: 'h', hidden: true, featured: true }), f('szuloklub-2024-10-26'), f('2')]).map((n) => n.id), ['1', '2']);
   // no featured item: the newest by publishedAt, not the first in the list
   const a = item({ id: 'a', publishedAt: '2026-01-01' }), b = item({ id: 'b', publishedAt: '2026-03-01' });
   assert.equal(homeNews([a, b])?.id, 'b');

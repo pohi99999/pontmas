@@ -150,7 +150,7 @@ test('save: writes, revalidates, notifies with who, what and when', async () => 
   const g = await read(await api.handleContentGet(req('tartalom', { method: 'GET', cookie: cookie() }), deps));
   assert.equal(g.status, 200);
   assert.deepEqual(g.body.content, SEED_CONTENT, 'an empty store starts from the seed');
-  const added = { ...SEED_NEWS[1], id: 'uj-hir', title: 'Új hír a szerkesztőből' };
+  const added = { ...SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), id: 'uj-hir', title: 'Új hír a szerkesztőből' };
   const r = await read(await api.handleContentPut(req('tartalom', { method: 'PUT', cookie: cookie(), body: { base: g.body.base, content: { ...SEED_CONTENT, news: [added, ...SEED_NEWS] } } }), deps));
   await settle();
   assert.equal(r.status, 200, JSON.stringify(r.body));

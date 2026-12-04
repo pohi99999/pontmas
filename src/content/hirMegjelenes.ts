@@ -16,6 +16,22 @@ export interface NewsPoster {
 }
 
 export const HIR_PLAKAT: ReadonlyMap<string, NewsPoster> = new Map([
+  // Edina 2026-12-04 (Marveen 10376): the picture she attached, 1536x1024 PNG -> WebP 900 and 560 px.
+  ['fof2026-nyertes-palyazat', {
+    src: '/plakatok/fof2026-nyertes-palyazat.webp',
+    srcSmall: '/plakatok/fof2026-nyertes-palyazat-560.webp',
+    width: 900,
+    height: 600,
+    alt: "Nyertünk! Autizmusspecifikus családtámogatás és időszakos otthoni felügyelet Vas megyében, 3 808 000 Ft, 2027. március 1. – december 31.",
+  }],
+  // Edina 2026-12-04 (Marveen 10380): the picture of her second mail, 1254x1254 PNG -> WebP 900 and 560 px.
+  ['szulo2026-nyertes-palyazat', {
+    src: '/plakatok/szulo2026-nyertes-palyazat.webp',
+    srcSmall: '/plakatok/szulo2026-nyertes-palyazat-560.webp',
+    width: 900,
+    height: 900,
+    alt: "Nyertes pályázat! 700 000 Ft támogatás. Szülősegítő központ kialakítása és családtámogató szolgáltatások elindítása Szombathelyen. SZÜLŐ2026-6067. Megvalósítás: 2027.04.01.–2027.12.31. Diagnózis, kivizsgálás támogatása; jogi kérdésekben segítség; juttatásokkal és ellátásokkal kapcsolatos támogatás; tájékoztatás, tanácsadás, útmutatás; családtámogatás, segítő szolgáltatások. PontMás Vas Megyei Autista Gyermekekért Alapítvány.",
+  }],
   // Edina 2026-11-26 (Marveen 9386, Péter 18477): the poster of the charity cake sale, 1122x1402 PNG -> WebP.
   ['sutivasar-2026-12-19', {
     src: '/plakatok/sutivasar-2026-12-19.webp',
@@ -28,6 +44,22 @@ export const HIR_PLAKAT: ReadonlyMap<string, NewsPoster> = new Map([
 
 /** The exact parts of the description that the author set in bold (Edina's *stars*). */
 export const HIR_KIEMELES: ReadonlyMap<string, readonly string[]> = new Map([
+  ['fof2026-nyertes-palyazat', [
+    "PontMás Vas Megyei Autista Gyermekekért Alapítvány",
+    "FOF2026 programban",
+    "„Autizmusspecifikus családtámogatás és időszakos otthoni felügyelet Vas megyében”",
+    "3 808 000 Ft támogatást",
+    "Elnyert támogatás: 3 808 000 Ft",
+    "Megvalósítás időszaka: 2027. március 1. – december 31.",
+  ]],
+  ['szulo2026-nyertes-palyazat', [
+    "PontMás Vas Megyei Autista Gyermekekért Alapítvány",
+    "SZÜLŐ2026 programban",
+    "„Szülősegítő központ kialakítása és családtámogató szolgáltatások elindítása Szombathelyen”",
+    "700 000 Ft támogatást",
+    "Elnyert támogatás: 700 000 Ft",
+    "Megvalósítás időszaka: 2027. április 1. – december 31.",
+  ]],
   ['sutivasar-2026-12-19', [
     '10:00 és 16:00 óra között',
     'Family Center Szombathelyben, 9700 Szombathely, Varasd u. 1.',

@@ -68,17 +68,28 @@ export function splitNews(items: NewsItem[]): { featured: NewsItem | null; rest:
   return { featured, rest: visible.filter((n) => n !== featured) };
 }
 
+/** How many featured items the home page's "Aktuális" block shows at most. */
+export const HOME_NEWS_MAX = 3;
+
 /**
- * The one news item the home page shows (Edina 2026-11-30, Marveen 9739: "the next event or the latest news",
- * from the news list, never typed into the page): the /hirek banner item when there is one, otherwise the
- * newest visible item that is not an ended event. Null when there is nothing to show; the home page then
- * shows no news block at all.
+ * The news items the home page shows (Edina 2026-11-30, Marveen 9739: "the next event or the latest news",
+ * from the news list, never typed into the page): the visible featured items in list order, at most
+ * HOME_NEWS_MAX, the first of them the /hirek banner item. Three since 2026-12-04 (Marveen 10376, 10380): the two
+ * grant news came while the cake sale of 12-19 was still ahead, and all three should stay on the home page. An ended event is
+ * never featured (publicNews). With no featured item: the newest visible item that is not an ended event.
+ * Empty when there is nothing to show; the home page then shows no news block at all.
  */
-export function homeNews(items: NewsItem[]): NewsItem | null {
+export function homeNewsList(items: NewsItem[]): NewsItem[] {
   const { featured, rest } = splitNews(items);
-  if (featured) return featured;
+  if (featured) return [featured, ...rest.filter((n) => n.featured)].slice(0, HOME_NEWS_MAX);
   const current = rest.filter((n) => !LEZARULT_ESEMENYEK.has(n.id));
-  return [...current].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0] ?? null;
+  const newest = [...current].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+  return newest ? [newest] : [];
+}
+
+/** The first item of homeNewsList(): the /hirek banner item when there is one. */
+export function homeNews(items: NewsItem[]): NewsItem | null {
+  return homeNewsList(items)[0] ?? null;
 }
 
 /** The first paragraph of a description, cut at a word boundary to at most `max` characters, with "…" when cut. */

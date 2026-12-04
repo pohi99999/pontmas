@@ -8,7 +8,7 @@ import { imageFor } from './helpers/fixtures.mjs';
 const { validateContent, validateNewsItem, validateProgramItem, isAllowedLink, isRealDate } = await src('content/validate.ts');
 const { SEED_CONTENT, SEED_NEWS, SEED_PROGRAMS } = await src('content/seed.ts');
 
-const news = (patch) => validateNewsItem({ ...SEED_NEWS[1], ...patch });
+const news = (patch) => validateNewsItem({ ...SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), ...patch });
 const prog = (patch) => validateProgramItem({ ...SEED_PROGRAMS[0], ...patch });
 const ok = (r, msg) => assert.equal(r.ok, true, `${msg}: ${JSON.stringify(r.errors)}`);
 const bad = (r, msg) => assert.equal(r.ok, false, msg);
@@ -73,8 +73,8 @@ test('publishedAt must be a real date', () => {
 
 test('at most 100 news items and 50 programs; ids unique', () => {
   const many = (base, n, prefix) => Array.from({ length: n }, (_, i) => ({ ...base, id: `${prefix}-${i}` }));
-  ok(validateContent({ ...SEED_CONTENT, news: many(SEED_NEWS[1], 100, 'h') }), '100 news');
-  bad(validateContent({ ...SEED_CONTENT, news: many(SEED_NEWS[1], 101, 'h') }), '101 news');
+  ok(validateContent({ ...SEED_CONTENT, news: many(SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), 100, 'h') }), '100 news');
+  bad(validateContent({ ...SEED_CONTENT, news: many(SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), 101, 'h') }), '101 news');
   ok(validateContent({ ...SEED_CONTENT, programs: many(SEED_PROGRAMS[0], 50, 'p') }), '50 programs');
   bad(validateContent({ ...SEED_CONTENT, programs: many(SEED_PROGRAMS[0], 51, 'p') }), '51 programs');
   bad(validateContent({ ...SEED_CONTENT, news: [SEED_NEWS[0], SEED_NEWS[0]] }), 'duplicate id');
@@ -104,9 +104,9 @@ test('images: only from our store under media/, with alt text and a size up to 1
   bad(prog({ image: undeclared }), 'program image without the declaration');
   bad(validateContent({ ...SEED_CONTENT, news: [{ ...SEED_NEWS[0], image: undeclared }, ...SEED_NEWS.slice(1)] }), 'content with an undeclared image');
   // only the public READ is lenient (an undeclared image never shows, and must not blank the site)
-  ok(validateNewsItem({ ...SEED_NEWS[1], image: undeclared }, { requireDeclaration: false }), 'lenient news');
+  ok(validateNewsItem({ ...SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: undeclared }, { requireDeclaration: false }), 'lenient news');
   ok(validateContent({ ...SEED_CONTENT, news: [{ ...SEED_NEWS[0], image: undeclared }, ...SEED_NEWS.slice(1)] }, { requireDeclaration: false }), 'lenient content');
-  bad(validateNewsItem({ ...SEED_NEWS[1], image: undeclared }, { requireDeclaration: true }), 'explicit strict');
+  bad(validateNewsItem({ ...SEED_NEWS.find((n) => n.id === 'szuloklub-2024-10-26'), image: undeclared }, { requireDeclaration: true }), 'explicit strict');
   bad(news({ image: { ...img, url: 'https://evil.example/media/abcdefghijklmnopqrstuvwx.jpg' } }), 'foreign host');
   bad(news({ image: { ...img, url: img.url.replace('/media/', '/content/') } }), 'outside media/');
   bad(news({ image: { ...img, url: img.url.replace('.jpg', '.svg') } }), 'svg');

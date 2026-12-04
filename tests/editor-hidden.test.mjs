@@ -119,7 +119,7 @@ test('the same for a program', async () => {
 test('the existing news items and 4 programs are unchanged, whatever happens to a hidden item', async () => {
   const { deps, put } = setup();
   const before = { news: (await publicNewsHtml(deps.store)).html, programs: await publicProgramsHtml(deps.store) };
-  assert.equal(SEED_NEWS.length, 5, "main's 4 items and the cake sale of 2026-12-19");
+  assert.equal(SEED_NEWS.length, 7, "main's 4 items, the cake sale of 2026-12-19 and the two grant news of 2026-12-04");
   assert.equal(SEED_PROGRAMS.length, 4);
   assert.ok(SEED_NEWS.every((n) => n.hidden === false) && SEED_PROGRAMS.every((p) => p.hidden === false), 'all of them are public');
   // as the visitor sees them: the ended 2024-10-26 club under its past-event title (Marveen 7374)

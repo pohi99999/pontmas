@@ -14,7 +14,7 @@ import { EGYSZAZALEK, forint } from '@/content/egyszazalek';
 import { FOUNDATION } from '@/lib/foundation';
 import { HomeNewsCard } from '@/components/content/ContentCards';
 import { getPublicContent } from '@/content/publicContent';
-import { homeNews } from '@/content/public';
+import { homeNewsList } from '@/content/public';
 import { publicAdvent } from '@/content/advent';
 import AdventCalendar from '@/components/content/AdventCalendar';
 
@@ -28,7 +28,7 @@ export const revalidate = 300;
 
 export default async function Home() {
   const { content } = await getPublicContent();
-  const hir = homeNews(content.news);
+  const hirek = homeNewsList(content.news);
   // computed on the server at render time: a window that is not open yet sends nothing of its content
   const advent = publicAdvent(content.advent, new Date());
   const stats = [
@@ -140,15 +140,17 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2/b. Aktuális (Edina 2026-11-30, Marveen 9739): the next event or the latest news, picked from the news
-          list by homeNews(), never typed in here; no block at all when the list has nothing current. */}
-      {hir && (
+      {/* 2/b. Aktuális (Edina 2026-11-30, Marveen 9739): the featured items of the news list, at most two, picked
+          by homeNewsList(), never typed in here; no block at all when the list has nothing current. */}
+      {hirek.length > 0 && (
         <section aria-labelledby="aktualis-cim" className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="aktualis-cim" className="eyebrow mb-5">
             <span className="pont" aria-hidden="true" />
             Aktuális
           </h2>
-          <HomeNewsCard item={hir} />
+          <div className="space-y-6">
+            {hirek.map((hir) => <HomeNewsCard key={hir.id} item={hir} />)}
+          </div>
         </section>
       )}
 

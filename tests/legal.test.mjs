@@ -110,8 +110,11 @@ test('what was not read from a source is marked, not stated', async () => {
   assert.equal(html.split('<strong>[KÉRDÉS]</strong>').length - 1, open.length, 'the number of open [KÉRDÉS] markers');
   // the IP address is not stated as a fact in the log's list
   assert.ok(!text.includes('a kérés IP-címe'), 'the IP address is stated, but it was not read from a source');
-  // the e-mail retention is the operator's decision (Telegram 19720), not the foundation's yet: it stays marked
-  assert.ok(text.includes('az e-mailt az alapítvány postafiókjában 2 évig őrizzük. [JOGI ÁTNÉZÉS] A 2 év az üzemeltető döntése'));
+  // the photo consents' 2 years is the foundation's answer, but Edina herself is unsure it is lawful: it stays marked
+  assert.ok(text.includes('az alapítvány online tárhelyén (Google Drive) 2 évig őrizzük. [JOGI ÁTNÉZÉS] A 2 éves megőrzés jogi megfelelősége átnézésre vár.'));
+  // the [JOGI ÁTNÉZÉS] points still open after Edina's answers of 2026-12-04: the officer, the log's legal basis and
+  // its written balancing test, the contact form's legal basis, health data, the consents' 2 years, the transfer to the USA
+  assert.equal(html.split('<strong>[JOGI ÁTNÉZÉS]</strong>').length - 1, 6, 'the number of open [JOGI ÁTNÉZÉS] markers');
 });
 
 // Filled on 2026-12-04 from live sources (Péter 19717: "Amit tudunk töltsünk ki addig is"); every one of them names its
@@ -123,8 +126,9 @@ test('the points read from a live source are stated, and no longer asked', async
   const vercelAddress = '440 N Barranca Avenue #4133, Covina, CA 91723';
   for (const t of [notice, imprint]) assert.ok(t.includes(vercelAddress) && t.includes('privacy@vercel.com'), 'Vercel\'s address and e-mail');
   // the banner names the marker in its legend, so count the markers themselves (Review renders them in <strong>)
-  assert.ok(!imprintHtml.includes('<strong>[KÉRDÉS]</strong>'), 'the imprint has no open [KÉRDÉS] left');
-  assert.ok(imprintHtml.includes('<strong>[JOGI ÁTNÉZÉS]</strong>'), 'the marker check is not vacuous: the imprint still has its [JOGI ÁTNÉZÉS]');
+  // since Edina's answer of 2026-12-04 (point 8) the imprint has no open point at all
+  for (const m of ['<strong>[KÉRDÉS]</strong>', '<strong>[JOGI ÁTNÉZÉS]</strong>'])
+    assert.ok(!imprintHtml.includes(m), `the imprint still has an open ${m}`);
   for (const w of [
     'Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114',
     'privacy@resend.com',
@@ -141,6 +145,21 @@ test('the points read from a live source are stated, and no longer asked', async
     'A hely a 2026. november 10-i lekérdezésből való', 'a naih.hu-n ellenőrizendő', 'A napló pontos tartalma és megőrzési ideje',
     'Meddig marad meg az e-mail'])
     assert.ok(!notice.includes(gone), `still asked: ${gone}`);
+});
+
+// Edina, 2026-12-04 11:38 (Gmail 1a240a2e386f0eb2), answering our 8 points of 11:07 (Marveen 10354): points 1, 3 and
+// 8 are decided and no longer marked; point 2 is stated but stays marked; 4 to 7 stay open (not tested here).
+test("Edina's answers of 2026-12-04 are stated", async () => {
+  const notice = visibleText(await renderHtml('app/adatkezeles/page.tsx'));
+  const imprintHtml = await renderHtml('app/impresszum/page.tsx');
+  assert.ok(notice.includes('az e-mailt az alapítvány postafiókjában, a levél beérkezésétől számítva 2 évig őrizzük. '), 'point 1');
+  assert.ok(!notice.includes('üzemeltető döntése'), 'point 1 is still marked as the operator\'s decision');
+  assert.ok(notice.includes('A kérelmére legfeljebb egy hónapon belül válaszolunk. '), 'point 3');
+  assert.ok(!notice.includes('25 napot és 15 napot'), 'point 3 is still asked');
+  assert.ok(notice.includes('A hozzájárulásokat elektronikusan, az alapítvány online tárhelyén (Google Drive) 2 évig őrizzük.'), 'point 2');
+  assert.ok(!notice.includes('A hozzájárulások megőrzésének helye és ideje.'), 'point 2 is still asked');
+  assert.ok(/<strong>E-mail:<\/strong> <a href="mailto:info@pontmas.hu"[^>]*>info@pontmas.hu<\/a>/.test(imprintHtml), 'point 8: the imprint links info@pontmas.hu');
+  assert.ok(!visibleText(imprintHtml).includes('még nincs postafiók'), 'point 8: the stale "no mailbox yet" is still there');
 });
 
 test('footer and contact form link the legal pages, and the notice links the 2024 policy', async () => {

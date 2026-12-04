@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from '@/components/ui/PageHeader';
-import { DraftBanner, DraftSources, Review, Section } from '@/components/legal/LegalParts';
-import { ADDRESS_LINE, FOUNDATION } from '@/lib/foundation';
+import { DraftBanner, DraftSources, Section } from '@/components/legal/LegalParts';
+import { ADDRESS_LINE, EMAIL_HREF, FOUNDATION } from '@/lib/foundation';
 import { LEGAL_DRAFT } from '@/lib/legal';
 import { titledPage } from '@/lib/site';
 
@@ -42,10 +42,8 @@ export default function ImpresszumPage() {
               </li>
               <li><strong>Telefon:</strong> {FOUNDATION.phone} ({FOUNDATION.contactPerson})</li>
               <li>
-                <strong>E-mail:</strong>
-                <Review kind="jogi">
-                  Az impresszumban kötelező-e e-mail-cím? Ha igen, melyik (a pontmas.hu-s cím mögött még nincs postafiók)?
-                </Review>
+                {/* Edina, 2026-12-04 11:38 (Gmail 1a240a2e386f0eb2, point 8): "legyen az info@"; the address is live since 2026-11-30 */}
+                <strong>E-mail:</strong> <a href={EMAIL_HREF} className="underline">{FOUNDATION.email}</a>
               </li>
             </ul>
           </Section>

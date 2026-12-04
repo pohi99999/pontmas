@@ -67,20 +67,27 @@ export default function AdatkezelesPage() {
 
           <Section id="latogatas" title="2. A weboldal látogatása">
             {/* measured: the site runs on Vercel (project "pontmas", functions in iad1); no analytics package
-                in package.json; no cookie set for visitors (the only cookie is the editor's, section 5) */}
+                in package.json; no cookie set for visitors (the only cookie is the editor's, section 5).
+                The log's fields and retention: https://vercel.com/docs/logs/runtime, read 2026-12-04 ("Log details" table;
+                the IP address from "The filter works by matching your IP address and User Agent against incoming
+                requests"; "Runtime logs are stored with the following observability limits": Pro 1 day, Pro with
+                Observability Plus 30 days). The team's plan is "pro" (Vercel API /v2/teams, 2026-12-04).
+                Web Analytics and Speed Insights: Vercel API /v9/projects/pontmas, 2026-12-04: neither has an "enabledAt"
+                (and Speed Insights "hasData": false), while the projects that do have Web Analytics on (pohankaestarsa,
+                p-szakrajz) show one. */}
             <p>
               A weboldalt a Vercel Inc. tárhelyszolgáltató szerverei szolgálják ki. A szerver minden kérésnél
-              műszaki naplót vezet (például IP-cím, időpont, a kért oldal, a böngésző típusa); ez a biztonságos
-              működéshez és a hibák felderítéséhez kell. A naplót mi nem kapcsoljuk össze más adattal, és
-              nem használjuk látogatottság mérésére.
+              műszaki naplót vezet; a Vercel leírása szerint ebben a kérés módja, a kért oldal és a keresési paraméterei, az
+              időpont, a válasz állapotkódja, a böngésző azonosítója (user agent), a kiszolgáló régió és a kérés IP-címe
+              szerepel. Ez a biztonságos működéshez és a hibák felderítéséhez kell. A naplót mi nem kapcsoljuk össze más
+              adattal, és nem használjuk látogatottság mérésére. A Vercel leírása szerint ezt a naplót a mi csomagunkban
+              (Pro) 1 napig tárolja, az Observability Plus kiegészítővel 30 napig.
               <Review kind="kerdes">
-                A napló pontos tartalma és megőrzési ideje a jelenlegi csomagban, a Vercel saját leírásából (a fenti felsorolás
-                nem a szolgáltató dokumentumából való).
+                Be van-e kapcsolva a Vercel-csapatban az Observability Plus kiegészítő? Ettől függ, hogy a napló 1 vagy 30 napig
+                marad meg; a csapat adataiból 2026. december 4-én ez nem volt egyértelműen eldönthető.
               </Review>
-              <Review kind="kerdes">
-                A Vercel-projektben a látogatottságmérés (Web Analytics, Speed Insights) kikapcsolt állapota a projekt
-                beállításaiból ellenőrizendő; a weboldal kódjában ilyen mérés nincs.
-              </Review>
+              {' '}A Vercel-projektben a látogatottságmérés (Web Analytics) és a teljesítménymérés (Speed Insights) nincs
+              bekapcsolva (a projekt beállításaiból ellenőrizve 2026. december 4-én); a weboldal kódjában sincs ilyen mérés.
               <Review kind="jogi">Jogalap: jogos érdek (GDPR 6. cikk (1) f)); érdekmérlegelés szükséges-e írásban?</Review>
             </p>
             <p>
@@ -130,8 +137,12 @@ export default function AdatkezelesPage() {
               Ezt nem írja lemezre és nem naplózza.
             </p>
             <p>
-              <strong>Meddig őrizzük:</strong>
-              <Review kind="kerdes">Meddig marad meg az e-mail az alapítvány postafiókjában (például az ügy lezárása után 1 év)?</Review>
+              {/* Péter (operator) decided, Telegram 19720, 2026-12-04 ("Legyen 2 év"); the foundation's approval is pending */}
+              <strong>Meddig őrizzük:</strong> az e-mailt az alapítvány postafiókjában 2 évig őrizzük.
+              <Review kind="jogi">
+                A 2 év az üzemeltető döntése, az alapítvány jóváhagyására vár; azt is az alapítvány dönti el, honnan számítjuk
+                (a beérkezéstől vagy az ügy lezárásától).
+              </Review>
             </p>
             <p>
               <strong>Kérjük:</strong> ha nem szükséges, ne írjon az üzenetbe egészségügyi adatot (például diagnózist)
@@ -182,7 +193,14 @@ export default function AdatkezelesPage() {
           </Section>
 
           <Section id="adatfeldolgozok" title="6. Adatfeldolgozók">
-            {/* measured: Vercel project "pontmas" (functions iad1, Blob stores fra1); Resend (RESEND_API_KEY, api.resend.com) */}
+            {/* measured 2026-12-04 through the Vercel API: project "pontmas" functions iad1 (functionDefaultRegions), its two
+                Blob stores (pontmas-tartalom, pontmas-kepek) fra1; https://vercel.com/docs/regions: iad1 = Washington, D.C., USA,
+                fra1 = Frankfurt, Germany. Vercel's address: https://vercel.com/legal/dpa and /legal/privacy-notice.
+                Resend: the code sends through api.resend.com; the sender (CONTACT_FROM) is @mail.pohankaestarsa.com, whose
+                send.mail.pohankaestarsa.com MX is feedback-smtp.eu-west-1.amazonses.com (dig, 2026-12-04), i.e. the eu-west-1
+                region = Ireland (https://resend.com/docs/dashboard/domains/regions), where the same page says account data,
+                e-mail metadata and logs are stored in the United States whatever the sending region. Resend's company name,
+                address and contact: https://resend.com/legal/dpa (Exhibit, "Data Importer") and the privacy policy. */}
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
@@ -194,17 +212,25 @@ export default function AdatkezelesPage() {
                 </thead>
                 <tbody className="align-top">
                   <tr className="border-b border-slate-200">
-                    <td className="py-2 pr-4">Vercel Inc. <Review kind="kerdes">cím, a DPA-ból</Review></td>
+                    <td className="py-2 pr-4">
+                      Vercel Inc. (440 N Barranca Avenue #4133, Covina, CA 91723, Amerikai Egyesült Államok; privacy@vercel.com)
+                    </td>
                     <td className="py-2 pr-4">tárhely, a weboldal futtatása, a hírek képeinek tárolása</td>
                     <td className="py-2">
-                      a szerverfunkciók az USA-ban (Washington DC), a képek és a tartalom Frankfurtban
-                      <Review kind="kerdes">A hely a 2026. november 10-i lekérdezésből való; hatálybalépés előtt újra ellenőrizendő.</Review>
+                      a szerverfunkciók az USA-ban (Washington DC), a képek és a tartalom Frankfurtban (a projekt beállításaiból
+                      ellenőrizve 2026. december 4-én)
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">Resend <Review kind="kerdes">a cég hivatalos neve és címe, a DPA-ból</Review></td>
+                    <td className="py-2 pr-4">
+                      Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, Amerikai Egyesült Államok;
+                      privacy@resend.com)
+                    </td>
                     <td className="py-2 pr-4">a kapcsolati üzenetek, a szerkesztői belépőlinkek és a szerkesztői változás-értesítők e-mailes kézbesítése</td>
-                    <td className="py-2"><Review kind="kerdes">a szolgáltató adatközpontjának helye</Review></td>
+                    <td className="py-2">
+                      a levelek kiküldése Írországból; a Resend leírása szerint a fiók adatai, a levelek metaadatai és naplói az
+                      USA-ban vannak
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -225,15 +251,15 @@ export default function AdatkezelesPage() {
               Ha úgy érzi, hogy megsértettük a jogait, panaszt tehet a Nemzeti Adatvédelmi és Információszabadság
               Hatóságnál, vagy bírósághoz fordulhat.
             </p>
-            {/* from the foundation's 2024 policy */}
+            {/* read on https://naih.hu/ (the contact block of the page), 2026-12-04 */}
             <ul className="space-y-1">
               <li><strong>Nemzeti Adatvédelmi és Információszabadság Hatóság</strong></li>
-              <li>Cím: 1055 Budapest, Falk Miksa u. 9–11.</li>
-              <li>Telefon: 06-1-391-1400</li>
+              <li>Cím: 1055 Budapest, Falk Miksa utca 9-11.</li>
+              <li>Levelezési cím: 1363 Budapest, Pf.: 9.</li>
+              <li>Telefon: +36 (1) 391 1400</li>
               <li>E-mail: ugyfelszolgalat@naih.hu</li>
               <li>Weboldal: www.naih.hu</li>
             </ul>
-            <p><Review kind="kerdes">A hatóság adatai a 2024-es szabályzatból; a naih.hu-n ellenőrizendő, hogy aktuálisak-e.</Review></p>
           </Section>
 
           <Section id="hataly" title="8. Hatály">

@@ -51,11 +51,16 @@ export default function ImpresszumPage() {
           </Section>
 
           <Section id="tarhely" title="Tárhelyszolgáltató">
-            {/* measured: the Vercel project "pontmas" serves the site */}
+            {/* measured: the Vercel project "pontmas" serves the site. Address and e-mail read on 2026-12-04 in
+                https://vercel.com/legal/privacy-notice ("Contact Us", last updated June 1, 2026) and the same in
+                https://vercel.com/legal/dpa (UK addendum, "Main address", "Contact details") */}
             <ul className="space-y-1">
               <li><strong>Név:</strong> Vercel Inc.</li>
-              <li><strong>Cím:</strong> <Review kind="kerdes">a Vercel hivatalos címe</Review></li>
-              <li><strong>Elérhetőség:</strong> <Review kind="kerdes">a Vercel e-mail-címe vagy webes elérhetősége</Review></li>
+              <li><strong>Cím:</strong> 440 N Barranca Avenue #4133, Covina, CA 91723, Amerikai Egyesült Államok</li>
+              <li>
+                <strong>Elérhetőség:</strong>{' '}
+                <a href="mailto:privacy@vercel.com" className="underline">privacy@vercel.com</a>, https://vercel.com
+              </li>
             </ul>
           </Section>
 

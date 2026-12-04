@@ -45,26 +45,37 @@ export function SzuloiGondolatok() {
 export function CsapatSor() {
   const tagok = lathatoCsapat(CSAPAT);
   if (!tagok.length) return null;
+  const csoportok = [
+    { id: 'kuratorium', cim: 'Kuratórium', tagok: tagok.filter((t) => t.csoport === 'kuratorium') },
+    { id: 'munkatars', cim: 'Munkatársunk', tagok: tagok.filter((t) => t.csoport === 'munkatars') },
+  ].filter((g) => g.tagok.length);
   return (
     <section className="container mx-auto px-4 sm:px-6 lg:px-8 pb-16 max-w-6xl" aria-labelledby="csapat">
       <h2 id="csapat" className="text-2xl sm:text-3xl text-slate-900 mb-8">Csapatunk</h2>
-      <ul className="grid gap-x-6 gap-y-10 grid-cols-2 md:grid-cols-4">
-        {tagok.map((t) => (
-          <li key={t.nev}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blue-50 border border-slate-200/80">
-              {t.foto ? (
-                <Image src={t.foto} alt={t.nev} fill sizes="(min-width: 768px) 260px, 45vw" className="object-cover" />
-              ) : (
-                <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center display text-5xl text-blue-700">
-                  {monogram(t.nev)}
-                </span>
-              )}
-            </div>
-            <p className="mt-3 font-bold text-slate-900">{t.nev}</p>
-            <p className="text-sm text-slate-600 leading-snug">{t.szerep}</p>
-          </li>
+      <div className="space-y-12">
+        {csoportok.map((g) => (
+          <div key={g.id}>
+            <h3 id={`csapat-${g.id}`} className="text-lg font-bold text-slate-900 mb-5">{g.cim}</h3>
+            <ul aria-labelledby={`csapat-${g.id}`} className="grid gap-x-6 gap-y-10 grid-cols-2 md:grid-cols-4">
+              {g.tagok.map((t) => (
+                <li key={t.nev}>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blue-50 border border-slate-200/80">
+                    {t.foto ? (
+                      <Image src={t.foto} alt={t.nev} fill sizes="(min-width: 768px) 260px, 45vw" className="object-cover" />
+                    ) : (
+                      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center display text-5xl text-blue-700">
+                        {monogram(t.nev)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-3 font-bold text-slate-900">{t.nev}</p>
+                  {t.szerep && <p className="text-sm text-slate-600 leading-snug">{t.szerep}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

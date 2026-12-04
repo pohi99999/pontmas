@@ -4,7 +4,10 @@
 // initials in the same 4:5 frame (the other board members' photos come later from Edina).
 export type CsapatTag = {
   nev: string;
-  szerep: string;
+  /** which block of /rolunk the card sits in: the board, or the foundation's staff */
+  csoport: 'kuratorium' | 'munkatars';
+  /** the role as the foundation states it; left out where the source gives none (the card shows only the name) */
+  szerep?: string;
   /** where the role comes from */
   forras: string;
   /** /public path of the portrait (4:5, 480x600 webp, head and shoulders, the same framing for everyone) */
@@ -13,8 +16,12 @@ export type CsapatTag = {
 };
 
 export const CSAPAT: readonly CsapatTag[] = [
+  // The board, in the order of Edina's list (e-mail of 2026-12-04 11:50, Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok
+  // névsora", Marveen 10357). It gives the names only, so only Edit, whose role has its own source, has a role line.
+  // Edina asks the members for their photos; until then the cards show the initials.
   {
     nev: 'Pohánka Edit',
+    csoport: 'kuratorium',
     // Edina 2026-11-13: Edit is no longer AOSZ vice-president, so that role was taken out (Péter 15449).
     szerep: 'A kuratórium elnöke',
     forras: 'src/app/rolunk/page.tsx ("A kuratórium elnöke Pohánka Edit"); Edina 2026-11-13-i levele',
@@ -23,7 +30,38 @@ export const CSAPAT: readonly CsapatTag[] = [
     publikus: true,
   },
   {
+    nev: 'Németh Krisztina',
+    csoport: 'kuratorium',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    publikus: true,
+  },
+  {
+    nev: 'Bárdosi Emőke',
+    csoport: 'kuratorium',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    publikus: true,
+  },
+  {
+    nev: 'Boros Zsanett',
+    csoport: 'kuratorium',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    publikus: true,
+  },
+  {
+    nev: 'Farkas-Kovács Dóra',
+    csoport: 'kuratorium',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    publikus: true,
+  },
+  {
+    nev: 'Sarangné Vass Edina',
+    csoport: 'kuratorium',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    publikus: true,
+  },
+  {
     nev: 'Rumi Edina',
+    csoport: 'munkatars',
     szerep: 'Alapítványi munkatárs',
     forras: 'Edina 2026-11-08-i levele (Marveen 6928)',
     // 2026-11-13 Edina sent a new photo (1049x1500, plain wall; Péter 15449): a 928x1160 crop from (86, 180),

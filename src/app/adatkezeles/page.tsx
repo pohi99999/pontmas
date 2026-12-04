@@ -140,12 +140,9 @@ export default function AdatkezelesPage() {
               Ezt nem írja lemezre és nem naplózza.
             </p>
             <p>
-              {/* Péter (operator) decided, Telegram 19720, 2026-12-04 ("Legyen 2 év"); the foundation's approval is pending */}
-              <strong>Meddig őrizzük:</strong> az e-mailt az alapítvány postafiókjában 2 évig őrizzük.
-              <Review kind="jogi">
-                A 2 év az üzemeltető döntése, az alapítvány jóváhagyására vár; azt is az alapítvány dönti el, honnan számítjuk
-                (a beérkezéstől vagy az ügy lezárásától).
-              </Review>
+              {/* Péter (operator) proposed 2 years, Telegram 19720; Edina accepted it on 2026-12-04 11:38 (Gmail 1a240a2e386f0eb2,
+                  point 1: "Rendben"). She did not name the start; "from its arrival" was our proposal (Marveen 10354). */}
+              <strong>Meddig őrizzük:</strong> az e-mailt az alapítvány postafiókjában, a levél beérkezésétől számítva 2 évig őrizzük.
             </p>
             <p>
               <strong>Kérjük:</strong> ha nem szükséges, ne írjon az üzenetbe egészségügyi adatot (például diagnózist)
@@ -167,7 +164,12 @@ export default function AdatkezelesPage() {
             <p>
               Ha egy képen felismeri magát vagy gyermekét, és szeretné, hogy levegyük, kérjük, jelezze: haladéktalanul
               eltávolítjuk.
-              <Review kind="jogi">A hozzájárulások megőrzésének helye és ideje.</Review>
+            </p>
+            <p>
+              {/* Edina, 2026-12-04 11:38 (Gmail 1a240a2e386f0eb2, point 2): "Online felületen, a drive-on 2 évig (nem tudom ez
+                  jogilag rendben van-e)"; so the 2 years stays marked */}
+              A hozzájárulásokat elektronikusan, az alapítvány online tárhelyén (Google Drive) 2 évig őrizzük.
+              <Review kind="jogi">A 2 éves megőrzés jogi megfelelősége átnézésre vár.</Review>
             </p>
           </Section>
 
@@ -244,11 +246,11 @@ export default function AdatkezelesPage() {
           </Section>
 
           <Section id="jogok" title="7. Az Ön jogai">
+            {/* one month (GDPR art. 12(3)); Edina accepted it on 2026-12-04 11:38 (Gmail 1a240a2e386f0eb2, point 3: "Rendben") */}
             <p>
               Kérhet tájékoztatást arról, milyen adatát kezeljük; kérheti az adat helyesbítését, törlését vagy a kezelés
               korlátozását; tiltakozhat az adatkezelés ellen; és ha hozzájárulás alapján kezeljük, a hozzájárulást
               bármikor visszavonhatja. A kérelmére legfeljebb egy hónapon belül válaszolunk.
-              <Review kind="jogi">A 2024-es szabályzat 25 napot és 15 napot ír; a GDPR 12. cikke egy hónapot. Melyik legyen?</Review>
             </p>
             <p>
               Ha úgy érzi, hogy megsértettük a jogait, panaszt tehet a Nemzeti Adatvédelmi és Információszabadság

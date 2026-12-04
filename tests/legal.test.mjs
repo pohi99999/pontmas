@@ -102,8 +102,45 @@ test('what the notice says about a visitor is what the code does', async () => {
 test('what was not read from a source is marked, not stated', async () => {
   const html = await renderHtml('app/adatkezeles/page.tsx');
   const text = visibleText(html);
-  for (const open of ['A napló pontos tartalma és megőrzési ideje', 'A Vercel-projektben a látogatottságmérés (Web Analytics, Speed Insights) kikapcsolt állapota', 'A hely a 2026. november 10-i lekérdezésből való'])
-    assert.ok(text.includes(`[KÉRDÉS] ${open}`), `not marked as open: ${open}`);
+  // still open on 2026-12-04: whether the team has Observability Plus (the log's retention depends on it), and whether
+  // the log holds the visitor's IP address (Vercel's log-details table does not list it; Marveen 10344)
+  const open = ['Tartalmazza-e a napló a látogató IP-címét?', 'Be van-e kapcsolva a Vercel-csapatban az Observability Plus kiegészítő?'];
+  for (const o of open) assert.ok(text.includes(`[KÉRDÉS] ${o}`), `not marked as open: ${o}`);
+  // and these two are ALL that is still asked: a filled point must not quietly keep or regain a [KÉRDÉS]
+  assert.equal(html.split('<strong>[KÉRDÉS]</strong>').length - 1, open.length, 'the number of open [KÉRDÉS] markers');
+  // the IP address is not stated as a fact in the log's list
+  assert.ok(!text.includes('a kérés IP-címe'), 'the IP address is stated, but it was not read from a source');
+  // the e-mail retention is the operator's decision (Telegram 19720), not the foundation's yet: it stays marked
+  assert.ok(text.includes('az e-mailt az alapítvány postafiókjában 2 évig őrizzük. [JOGI ÁTNÉZÉS] A 2 év az üzemeltető döntése'));
+});
+
+// Filled on 2026-12-04 from live sources (Péter 19717: "Amit tudunk töltsünk ki addig is"); every one of them names its
+// source in the comment next to it. When a source changes, read it again and change the text and this test together.
+test('the points read from a live source are stated, and no longer asked', async () => {
+  const notice = visibleText(await renderHtml('app/adatkezeles/page.tsx'));
+  const imprintHtml = await renderHtml('app/impresszum/page.tsx');
+  const imprint = visibleText(imprintHtml);
+  const vercelAddress = '440 N Barranca Avenue #4133, Covina, CA 91723';
+  for (const t of [notice, imprint]) assert.ok(t.includes(vercelAddress) && t.includes('privacy@vercel.com'), 'Vercel\'s address and e-mail');
+  // the banner names the marker in its legend, so count the markers themselves (Review renders them in <strong>)
+  assert.ok(!imprintHtml.includes('<strong>[KÉRDÉS]</strong>'), 'the imprint has no open [KÉRDÉS] left');
+  assert.ok(imprintHtml.includes('<strong>[JOGI ÁTNÉZÉS]</strong>'), 'the marker check is not vacuous: the imprint still has its [JOGI ÁTNÉZÉS]');
+  for (const w of [
+    'Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114',
+    'privacy@resend.com',
+    'a levelek kiküldése Írországból',
+    'a fiók adatai, a levelek metaadatai és naplói az USA-ban vannak',
+    'a mi csomagunkban (Pro) 1 napig tárolja, az Observability Plus kiegészítővel 30 napig',
+    'a látogatottságmérés (Web Analytics) és a teljesítménymérés (Speed Insights) nincs bekapcsolva',
+    'a képek és a tartalom Frankfurtban (a projekt beállításaiból ellenőrizve 2026. december 4-én)',
+    'Cím: 1055 Budapest, Falk Miksa utca 9-11.',
+    'Levelezési cím: 1363 Budapest, Pf.: 9.',
+    'Telefon: +36 (1) 391 1400',
+  ]) assert.ok(notice.includes(w), w);
+  for (const gone of ['cím, a DPA-ból', 'a cég hivatalos neve és címe, a DPA-ból', 'a szolgáltató adatközpontjának helye',
+    'A hely a 2026. november 10-i lekérdezésből való', 'a naih.hu-n ellenőrizendő', 'A napló pontos tartalma és megőrzési ideje',
+    'Meddig marad meg az e-mail'])
+    assert.ok(!notice.includes(gone), `still asked: ${gone}`);
 });
 
 test('footer and contact form link the legal pages, and the notice links the 2024 policy', async () => {

@@ -20,6 +20,17 @@ export function pickContent(raw: unknown): { content: SiteContent; source: Conte
   return { content: v.value, source: 'store' };
 }
 
+/**
+ * What the public pages show (Péter 19919, Marveen 10420): the news and the programs always from the seed, which
+ * changes only through reviewed pull requests; the advent calendar from the store when it holds one, because the
+ * calendar's later windows must not be in the public repository before their day (#70). The store is only read
+ * here; nothing writes it while the editor is off (src/lib/editorSwitch.ts).
+ */
+export function publicSiteContent(picked: { content: SiteContent; source: ContentSource }): { content: SiteContent; source: ContentSource } {
+  const advent = picked.source === 'store' ? picked.content.advent : SEED_CONTENT.advent;
+  return { content: { ...SEED_CONTENT, ...(advent ? { advent } : {}) }, source: picked.source };
+}
+
 /** Runs the read and falls back to the seed on any error. */
 export async function readContentSafely(read: () => Promise<unknown>): Promise<{ content: SiteContent; source: ContentSource }> {
   try {

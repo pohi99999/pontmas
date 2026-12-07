@@ -13,7 +13,7 @@ import { FOUNDATION, ADDRESS_LINE } from '@/lib/foundation';
 export const metadata: Metadata = titledPage(
   '/rolunk',
   "Rólunk | PontMás Alapítvány",
-  "2015 óta hidat képezünk az autizmussal élő gyermekek, családjaik, a szakemberek és a társadalom között Vas vármegyében.",
+  "2015 óta hidat képezünk az autizmussal élő gyermekek, családjaik, a szakemberek és a társadalom között Vas megyében.",
 );
 
 export default function RolunkPage() {
@@ -21,7 +21,7 @@ export default function RolunkPage() {
     {
       icon: <Target className="text-blue-600" size={26} />,
       title: "Célzott és közvetlen támogatás",
-      desc: "Anyagi, eszközbeli és módszertani segítségnyújtás a Vas vármegyében élő autista gyermekeknek, szüleiknek és iskoláiknak."
+      desc: "Anyagi, eszközbeli és módszertani segítségnyújtás a Vas megyében élő autista gyermekeknek, szüleiknek és iskoláiknak."
     },
     {
       icon: <Users className="text-blue-600" size={26} />,
@@ -53,7 +53,7 @@ export default function RolunkPage() {
       <PageHeader
         badge="Kik vagyunk mi?"
         title="A PontMás Alapítvány története és küldetése"
-        subtitle="2015 óta hidat képezünk az autizmussal élő gyermekek, családjaik, a szakemberek és a társadalom között Vas vármegyében."
+        subtitle="2015 óta hidat képezünk az autizmussal élő gyermekek, családjaik, a szakemberek és a társadalom között Vas megyében."
       />
 
       {/* 2. Történetünk és Elnökség szekció */}
@@ -67,7 +67,7 @@ export default function RolunkPage() {
             </h2>
             
             <p className="text-slate-600 leading-relaxed text-base">
-              Alapítványunkat az élet hívta életre. Olyan elkötelezett szülők és gyógypedagógusok fogtak össze, akik a mindennapi valóságban tapasztalták meg, milyen akadályokkal szembesül egy autizmussal élő gyermek és családja Vas vármegyében.
+              Alapítványunkat az élet hívta életre. Olyan elkötelezett szülők és gyógypedagógusok fogtak össze, akik a mindennapi valóságban tapasztalták meg, milyen akadályokkal szembesül egy autizmussal élő gyermek és családja Vas megyében.
             </p>
             
             <p className="text-slate-600 leading-relaxed text-base">
@@ -86,7 +86,7 @@ export default function RolunkPage() {
                 </div>
               </div>
               <p className="text-slate-700 text-sm leading-relaxed pt-1">
-                A kuratórium elnöke <strong>Pohánka Edit</strong>. Elismert szakmai háttere biztosítja, hogy alapítványunk az országos irányelvek és a legkorszerűbb módszertanok alapján támogassa a Vas vármegyei közösséget.
+                A kuratórium elnöke <strong>Pohánka Edit</strong>. Elismert szakmai háttere biztosítja, hogy alapítványunk az országos irányelvek és a legkorszerűbb módszertanok alapján támogassa a Vas megyei közösséget.
               </p>
             </div>
           </div>

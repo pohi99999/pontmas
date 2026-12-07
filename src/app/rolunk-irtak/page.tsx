@@ -9,7 +9,7 @@ import CtaBand from '@/components/ui/CtaBand';
 
 export const metadata: Metadata = {
   title: "Rólunk írták és sajtómegjelenések | PontMás Alapítvány",
-  description: "Cikkek, tudósítások, interjúk és köszönetnyilvánítások a PontMás Alapítvány tevékenységéről és a Vas vármegyei autizmus közösségről.",
+  description: "Cikkek, tudósítások, interjúk és köszönetnyilvánítások a PontMás Alapítvány tevékenységéről és a Vas megyei autizmus közösségről.",
   alternates: { canonical: pageUrl('/rolunk-irtak') },
   openGraph: openGraphFor('/rolunk-irtak', {
     title: "Rólunk írták | PontMás Alapítvány",

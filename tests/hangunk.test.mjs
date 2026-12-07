@@ -41,11 +41,14 @@ test('the people: roles from a source, the two portraits up, a card without a ph
   assert.equal(edina.szerep, 'Alapítványi munkatárs');
   for (const t of CSAPAT) assert.ok(t.forras.length > 10, t.nev);
   // Péter 14680: these two portraits go up now; the files exist, 4:5 (the other board members come without one)
-  assert.deepEqual(CSAPAT.filter((t) => t.foto).map((t) => t.nev), ['Pohánka Edit', 'Rumi Edina']);
-  for (const t of [edit, edina]) {
+  // Edina 2026-12-06 22:42 (Gmail 1a24d85c459feb83): Boros Zsanett's and Farkas-Kovács Dóra's portraits too.
+  assert.deepEqual(CSAPAT.filter((t) => t.foto).map((t) => t.nev), ['Pohánka Edit', 'Boros Zsanett', 'Farkas-Kovács Dóra', 'Rumi Edina']);
+  for (const t of CSAPAT.filter((t) => t.foto)) {
     const buf = fs.readFileSync('public' + t.foto);
     assert.equal(buf.toString('ascii', 8, 12), 'WEBP', t.foto);
   }
+  for (const t of CSAPAT.filter((t) => ['Boros Zsanett', 'Farkas-Kovács Dóra'].includes(t.nev)))
+    assert.match(t.forras, /2026-12-06 22:42.*1a24d85c459feb83/, t.nev + ': the photo source is named');
   // published without a photo: shown, with initials; not published: hidden
   assert.equal(lathatoCsapat([{ nev: 'X Y', csoport: 'kuratorium', forras: 'z', publikus: true }]).length, 1);
   assert.equal(lathatoCsapat([{ nev: 'X Y', csoport: 'kuratorium', szerep: 'y', forras: 'z', publikus: false, foto: '/a.webp' }]).length, 0);
@@ -81,6 +84,8 @@ test('the board is Edina\'s list, in her order, names only, and nobody outside i
   const shown = [...list[0].matchAll(/<p class="mt-3 font-bold[^"]*">([^<]+)<\/p>/g)].map((m) => m[1]);
   assert.deepEqual(shown, KURATORIUM);
   assert.ok(list[0].includes('>NK</span>') && list[0].includes('>SV</span>'), 'a card without a photo shows the initials');
+  for (const f of ['/csapat/boros-zsanett.webp', '/csapat/farkas-kovacs-dora.webp']) assert.ok(list[0].includes(encodeURIComponent(f)), f + ' is not rendered in the board list');
+  assert.ok(!list[0].includes('>BZ</span>') && !list[0].includes('>FD</span>'), 'a card with a photo still shows initials');
   // the three names of the deed that are not on Edina's list appear nowhere on the site
   const text = visibleText(html);
   for (const gone of ['Horváth Gyula Lászlóné', 'Stéger Rita Anna', 'Szép Nikoletta']) assert.ok(!text.includes(gone), gone);

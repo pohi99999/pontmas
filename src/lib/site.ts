@@ -45,8 +45,8 @@ export function pageUrl(path: string, base: string = SITE_URL): string {
 export const SITE_NAME = 'PontMás Alapítvány';
 /** The title and descriptions of a page that has none of its own (the root layout's). */
 export const DEFAULT_TITLE = 'PontMás Alapítvány | Vas Megyei Autista Gyermekekért';
-export const DEFAULT_DESCRIPTION = 'A PontMás Alapítvány célja a Vas vármegyében élő autista gyermekek és családjaik támogatása. Csatlakozzon közösségünkhöz, támogassa munkánkat!';
-export const DEFAULT_SHARE_DESCRIPTION = 'A PontMás Alapítvány célja a Vas vármegyében élő autista gyermekek és családjaik támogatása.';
+export const DEFAULT_DESCRIPTION = 'A PontMás Alapítvány célja a Vas megyében élő autista gyermekek és családjaik támogatása. Csatlakozzon közösségünkhöz, támogassa munkánkat!';
+export const DEFAULT_SHARE_DESCRIPTION = 'A PontMás Alapítvány célja a Vas megyében élő autista gyermekek és családjaik támogatása.';
 
 /** The share image: src/app/opengraph-image.png, served at this path; its alt text is opengraph-image.alt.txt. */
 export const SHARE_IMAGE = { url: '/opengraph-image.png', width: 1200, height: 630, alt: 'PontMás Vas Megyei Autista Gyermekekért Alapítvány logó' } as const;

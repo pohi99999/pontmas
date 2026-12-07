@@ -86,7 +86,7 @@ export const MAIN_PROGRAMS = [
       category: 'camp',
       title: 'Képességfejlesztő Nyári Táborok',
       date: 'Július - Augusztus (évente több turnusban)',
-      location: 'Vas vármegyei élményhelyszínek',
+      location: 'Vas megyei élményhelyszínek',
       badge: 'Fejlesztő tábor',
       description: 'Kifejezetten autizmussal élő gyermekek számára megálmodott táboraink kiszámítható, biztonságos és elfogadó közeget nyújtanak. Gyógypedagógusok és képzett asszisztensek felügyeletével biztosítunk játékos készségfejlesztést és igazi kikapcsolódást.',
       highlights: ['Alacsony gyermek-felnőtt arány', 'Egyéni szenzoros igényekhez igazított programok', 'Közösségi élmények']

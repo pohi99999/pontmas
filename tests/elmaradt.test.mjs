@@ -59,7 +59,7 @@ test('the registration number is 18-01-0000323 everywhere; 18-01-0001850 is nowh
   assert.ok(visibleText(await renderHtml('app/dokumentumok/page.tsx')).includes('Nyilvántartási szám: 18-01-0000323'));
 });
 
-test('Irodánk: Edina\'s text, the address, the hours (Tuesday and Friday 9-13, her mail 11-17), the phone; no e-mail address', async () => {
+test('Irodánk: Edina\'s text, the address, the hours (Tuesday and Friday 9-13, her mail 11-17), the phone; the only e-mail is info@ (Edina 12-06)', async () => {
   const html = await renderHtml('app/irodank/page.tsx');
   const shown = visibleText(html);
   for (const t of [
@@ -77,8 +77,8 @@ test('Irodánk: Edina\'s text, the address, the hours (Tuesday and Friday 9-13, 
   const { metadata } = await src('app/irodank/page.tsx');
   assert.ok(metadata.description.includes('kedden és pénteken 9.00-13.00'), metadata.description);
   assert.ok(!JSON.stringify(metadata).includes('9.00-12.00'));
-  // no e-mail at all
-  assert.ok(!/@|mailto:/.test(html), 'no e-mail address');
+  // Edina 2026-12-06 22:42 asked for info@pontmas.hu here (tests/edina-1206.test.mjs); no other address
+  assert.deepEqual([...new Set(html.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi))], ['info@pontmas.hu'], 'only info@pontmas.hu');
 });
 
 test('Irodánk is in the main menu (desktop and mobile share the list) and in the footer', async () => {

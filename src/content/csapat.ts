@@ -44,13 +44,18 @@ export const CSAPAT: readonly CsapatTag[] = [
   {
     nev: 'Boros Zsanett',
     csoport: 'kuratorium',
-    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora"); a fotó: Edina 2026-12-06 22:42-es levele (Gmail 1a24d85c459feb83)',
+    // A 1080x2400 phone selfie with black bars top and bottom: a 1080x1350 crop from (0, 200), bars left out,
+    // the whole head in with some air above. The source is narrow, so the face is a little larger than on Edit's card.
+    foto: '/csapat/boros-zsanett.webp',
     publikus: true,
   },
   {
     nev: 'Farkas-Kovács Dóra',
     csoport: 'kuratorium',
-    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora")',
+    forras: 'Edina 2026-12-04 11:50-es levele (Gmail 1a240ad42bcc7e5d, "Kuratóriumi tagok névsora"); a fotó: Edina 2026-12-06 22:42-es levele (Gmail 1a24d85c459feb83)',
+    // 2316x3088, plain wall: a 2084x2605 crop from (232, 0), the face centred, the whole head in.
+    foto: '/csapat/farkas-kovacs-dora.webp',
     publikus: true,
   },
   {

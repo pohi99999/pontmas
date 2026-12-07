@@ -77,7 +77,7 @@ test('Irodánk: Edina\'s text, the address, the hours (Tuesday and Friday 9-13, 
   const { metadata } = await src('app/irodank/page.tsx');
   assert.ok(metadata.description.includes('kedden és pénteken 9.00-13.00'), metadata.description);
   assert.ok(!JSON.stringify(metadata).includes('9.00-12.00'));
-  // Edina 2026-12-06 22:42 asked for info@pontmas.hu here (tests/edina-1206.test.mjs); no other address
+  // Edina 2026-12-06 23:42 asked for info@pontmas.hu here (tests/edina-1206.test.mjs); no other address
   assert.deepEqual([...new Set(html.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi))], ['info@pontmas.hu'], 'only info@pontmas.hu');
 });
 

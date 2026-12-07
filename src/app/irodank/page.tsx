@@ -89,7 +89,7 @@ export default function IrodankPage() {
                   Telefon:{' '}
                   <a href={PHONE_HREF} className="font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap">{FOUNDATION.phone}</a>
                 </p>
-                {/* Edina 2026-12-06 22:42 (Gmail 1a24d85c459feb83): "Kikerülhet már az irodánk elérhetőségeinkhez". */}
+                {/* Edina 2026-12-06 23:42 (Gmail 1a24d85c459feb83): "Kikerülhet már az irodánk elérhetőségeinkhez". */}
                 <p className="text-slate-700">
                   E-mail:{' '}
                   <a href={EMAIL_HREF} className="font-semibold text-blue-700 hover:text-blue-900 break-all">{FOUNDATION.email}</a>

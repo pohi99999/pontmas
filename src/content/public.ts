@@ -21,12 +21,19 @@ export function pickContent(raw: unknown): { content: SiteContent; source: Conte
 }
 
 /**
- * What the public pages show (Péter 19919, Marveen 10420): the news and the programs always from the seed, which
- * changes only through reviewed pull requests; the advent calendar from the store when it holds one, because the
- * calendar's later windows must not be in the public repository before their day (#70). The store is only read
- * here; nothing writes it while the editor is off (src/lib/editorSwitch.ts).
+ * What the public pages show. It follows the editor's switch (src/lib/editorSwitch.ts):
+ * - editor ON (Péter, Telegram 20161, 2026-12-07: Edina edits again): the content as picked, so what she saves in
+ *   the editor is what the site shows; with no or invalid stored content, the seed (pickContent).
+ * - editor OFF (Péter 19919, Marveen 10420, 2026-12-04): the news and the programs from the seed, which changes only
+ *   through reviewed pull requests; the advent calendar from the store when it holds one, because the calendar's
+ *   later windows must not be in the public repository before their day (#70).
+ * The store is only read here.
  */
-export function publicSiteContent(picked: { content: SiteContent; source: ContentSource }): { content: SiteContent; source: ContentSource } {
+export function publicSiteContent(
+  picked: { content: SiteContent; source: ContentSource },
+  editorOn: boolean,
+): { content: SiteContent; source: ContentSource } {
+  if (editorOn) return picked;
   const advent = picked.source === 'store' ? picked.content.advent : SEED_CONTENT.advent;
   return { content: { ...SEED_CONTENT, ...(advent ? { advent } : {}) }, source: picked.source };
 }

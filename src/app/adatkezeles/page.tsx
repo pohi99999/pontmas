@@ -5,6 +5,7 @@ import { DraftBanner, DraftSources, Review, Section } from '@/components/legal/L
 import { ADDRESS_LINE, FOUNDATION } from '@/lib/foundation';
 import { LEGAL_DRAFT } from '@/lib/legal';
 import { titledPage } from '@/lib/site';
+import { LOGIN_TOKEN_TTL_MS, SESSION_TTL_MS } from '@/lib/editorAuth';
 
 // Adatkezelési tájékoztató, DRAFT (src/lib/legal.ts). Every statement about what the site does is
 // read from the code (the comment next to it says where; read again on 2026-11-18); the foundation's
@@ -66,7 +67,7 @@ export default function AdatkezelesPage() {
 
           <Section id="latogatas" title="2. A weboldal látogatása">
             {/* measured: the site runs on Vercel (project "pontmas", functions in iad1); no analytics package
-                in package.json; no cookie set for visitors (the only cookie is the editor's, and the editor is off: src/lib/editorSwitch.ts).
+                in package.json; no cookie set for visitors (the only cookie is the editor's, section 5).
                 The log's fields and retention: https://vercel.com/docs/logs/runtime, read 2026-12-04 ("Log details" table,
                 which does not list the IP address, so that one is asked, not stated (Marveen 10344);
                 "Runtime logs are stored with the following observability limits": Pro 1 day, Pro with
@@ -172,7 +173,31 @@ export default function AdatkezelesPage() {
             </p>
           </Section>
 
-          <Section id="adatfeldolgozok" title="5. Adatfeldolgozók">
+          <Section id="szerkesztok" title="5. A weboldal szerkesztői">
+            {/* read in the code: src/lib/editorAuth.ts (the two times below are its constants, so the text cannot drift
+                from them), editorMail.ts (Resend), editorApi.ts (the brakes, the change notice), EditorApp.tsx (the draft) */}
+            <p>
+              Ez a pont csak az alapítvány munkatársaira vonatkozik, akik a híreket és programokat szerkesztik. A
+              belépéshez e-mailben kapnak egy {LOGIN_TOKEN_TTL_MS / 60_000} percig érvényes linket (Resenden keresztül),
+              belépés után pedig a böngészőjük egy {SESSION_TTL_MS / 3_600_000} óráig érvényes, csak a belépést igazoló
+              sütit kap. Más célra ezt nem használjuk.
+            </p>
+            <p>
+              <strong>Belépési fék:</strong> a belépési kísérleteket a visszaélések ellen korlátozzuk. Ehhez a szerver a
+              kérés IP-címét és a megadott e-mail-címet legfeljebb egy óráig a memóriájában tartja; lemezre nem írja.
+            </p>
+            <p>
+              <strong>Piszkozat:</strong> a félbehagyott szerkesztést a szerkesztő saját böngészője tárolja (localStorage);
+              ez nem jut el hozzánk.
+            </p>
+            <p>
+              <strong>Értesítés a változásról:</strong> ha az alapítvány ezt beállította, minden mentésről és
+              képfeltöltésről e-mail megy az erre kijelölt címére (Resenden keresztül): ki végezte, mi változott, mikor,
+              és képfeltöltésnél a kép címe.
+            </p>
+          </Section>
+
+          <Section id="adatfeldolgozok" title="6. Adatfeldolgozók">
             {/* measured 2026-12-04 through the Vercel API: project "pontmas" functions iad1 (functionDefaultRegions), its two
                 Blob stores (pontmas-tartalom, pontmas-kepek) fra1; https://vercel.com/docs/regions: iad1 = Washington, D.C., USA,
                 fra1 = Frankfurt, Germany. Vercel's address: https://vercel.com/legal/dpa and /legal/privacy-notice.
@@ -206,7 +231,7 @@ export default function AdatkezelesPage() {
                       Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, Amerikai Egyesült Államok;
                       privacy@resend.com)
                     </td>
-                    <td className="py-2 pr-4">a kapcsolati üzenetek e-mailes kézbesítése</td>
+                    <td className="py-2 pr-4">a kapcsolati üzenetek, a szerkesztői belépőlinkek és a szerkesztői változás-értesítők e-mailes kézbesítése</td>
                     <td className="py-2">
                       a levelek kiküldése Írországból; a Resend leírása szerint a fiók adatai, a levelek metaadatai és naplói az
                       USA-ban vannak
@@ -220,7 +245,7 @@ export default function AdatkezelesPage() {
             </p>
           </Section>
 
-          <Section id="jogok" title="6. Az Ön jogai">
+          <Section id="jogok" title="7. Az Ön jogai">
             {/* one month (GDPR art. 12(3)); Edina accepted it on 2026-12-04 11:38 (Gmail 1a240a2e386f0eb2, point 3: "Rendben") */}
             <p>
               Kérhet tájékoztatást arról, milyen adatát kezeljük; kérheti az adat helyesbítését, törlését vagy a kezelés
@@ -242,7 +267,7 @@ export default function AdatkezelesPage() {
             </ul>
           </Section>
 
-          <Section id="hataly" title="7. Hatály">
+          <Section id="hataly" title="8. Hatály">
             {/* Edina 2026-11-30: in force from the day the site went live (Marveen 9739) */}
             <p>Ez a tájékoztató 2026. november 27-től hatályos.</p>
             <p>

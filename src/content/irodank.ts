@@ -5,7 +5,7 @@
 // Hours: Tuesday and Friday 9-13. Her 11-13 text had Friday 9-12; her mail of 2026-11-17 11:56 confirms Friday
 // 9-13 too, so the poster and her mail now agree and the hours follow them. Whether the poster itself goes on the
 // page is not decided. E-mail: info@pontmas.hu (live since 2026-11-30, Marveen 9748) is shown under the phone since
-// Edina asked for it on 2026-12-06 22:42 (Gmail 1a24d85c459feb83: "Kikerülhet már az irodánk elérhetőségeinkhez").
+// Edina asked for it on 2026-12-06 23:42 (Gmail 1a24d85c459feb83: "Kikerülhet már az irodánk elérhetőségeinkhez").
 
 import { FOUNDATION } from '@/lib/foundation';
 

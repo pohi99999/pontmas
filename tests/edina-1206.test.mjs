@@ -1,4 +1,4 @@
-// Edina's mail of 2026-12-06 22:42 (Gmail 1a24d85c459feb83, "Két fotó, javítások, podcast-ek"; Marveen 10803, Péter GO
+// Edina's mail of 2026-12-06 23:42 (Gmail 1a24d85c459feb83, "Két fotó, javítások, podcast-ek"; Marveen 10803, Péter GO
 // 20158). Measured on the rendered pages where there is one, both ways: the right thing is there AND the wrong one is not.
 // The two portraits are in tests/hangunk.test.mjs, next to the board list.
 import test from 'node:test';
@@ -35,8 +35,11 @@ test('the rendered pages say "Vas megyei/megyében", the library card is "Vas Me
   const help = visibleText(await renderHtml('app/segitseg/page.tsx'));
   assert.ok(help.includes('Vas Megyei Szakkönyvtár') && !help.includes('Vas Vármegyei Szakkönyvtár'));
   assert.ok(help.includes('a Vas megyei autizmussal élő gyermekek'));
-  // the official name of the expert service is unchanged, on purpose
+  // the official names of other bodies are unchanged, on purpose, every place they are (Ellenőr 10810: guard both)
   assert.ok(help.includes('Vas Vármegyei Pedagógiai Szakszolgálat'));
+  for (const [f, name] of [['src/app/autizmus/page.tsx', 'Vas Vármegyei Pedagógiai Szakszolgálat'], ['src/app/programok/page.tsx', 'Vas Vármegyei Pedagógiai Szakszolgálat'],
+    ['src/app/segitseg/page.tsx', 'Vas Vármegyei Pedagógiai Szakszolgálat'], ['src/app/rolunk-irtak/page.tsx', 'Vas Vármegyei Hírportál (VAOL)']])
+    assert.ok(fs.readFileSync(f, 'utf8').includes(name), `${f}: the official name "${name}" was changed`);
   const faq = visibleText(await renderHtml('app/autizmus/page.tsx'));
   assert.ok(faq.includes('Hová fordulhatok Vas megyében diagnosztikai vizsgálatért?'));
   const footer = visibleText(await renderHtml('components/layout/Footer.tsx'));
@@ -55,4 +58,9 @@ test('header and footer: "Vas Megyei Autista / Gyermekekért Alapítvány" under
   }
   const footer = visibleText(await renderHtml('components/layout/Footer.tsx'));
   assert.match(footer, /Vas Megyei Autista\s*Gyermekekért Alapítvány/);
+  // Below 520 px the header breaks the name into three lines: in two the logo touched the buttons at 340-480 px
+  // (0 px, measured by Kenshin and Ellenőr 10810). The a11y run does not see this, so the markup is pinned here.
+  const header = fs.readFileSync('src/components/layout/Header.tsx', 'utf8');
+  assert.match(header, /Gyermekekért<span className="max-\[519px\]:block"> Alapítvány<\/span>/, 'the third line below 520 px');
+  assert.match(header, /leading-\[1\.1\] min-\[520px\]:leading-tight/, 'the three lines fit the 80 px row');
 });

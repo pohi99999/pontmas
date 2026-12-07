@@ -4,6 +4,7 @@
 import { unstable_cache } from 'next/cache';
 import { createContentStore } from './createStore';
 import { publicSiteContent, readContentSafely } from './public';
+import { editorEnabled } from '../lib/editorSwitch';
 import { CONTENT_TAG } from './types';
 
 const readCached = unstable_cache(
@@ -19,8 +20,8 @@ const readCached = unstable_cache(
   { tags: [CONTENT_TAG] },
 );
 
-/** The news and programs of the seed, the advent calendar of the store (publicSiteContent). */
+/** Editor on: the stored content (or the seed); editor off: the seed's news and programs, the store's advent (publicSiteContent). */
 export async function getPublicContent() {
   const configured = !!process.env.BLOB_CONTENT_READ_WRITE_TOKEN?.trim();
-  return publicSiteContent(await readContentSafely(() => readCached(configured)));
+  return publicSiteContent(await readContentSafely(() => readCached(configured)), editorEnabled());
 }

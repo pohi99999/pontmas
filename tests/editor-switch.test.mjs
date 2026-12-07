@@ -84,25 +84,41 @@ const stored = () => {
   return c;
 };
 
-test('the public content: news and programs from the seed even when the store has others; advent from the store', () => {
+test('editor OFF: news and programs from the seed even when the store has others; advent from the store', () => {
   const picked = pickContent(stored());
   assert.equal(picked.source, 'store');
-  const { content, source } = publicSiteContent(picked);
+  const { content, source } = publicSiteContent(picked, false);
   assert.equal(source, 'store');
   assert.deepEqual(content.news, SEED_NEWS, 'the seed\'s news, the store\'s are ignored');
   assert.deepEqual(content.programs, SEED_PROGRAMS, 'the seed\'s programs');
   assert.ok(!content.news.some((n) => n.id === 'csak-a-tarban'));
   assert.deepEqual(content.advent, stored().advent, 'the stored advent days, as they are');
   // no store: the seed, with no advent calendar (the seed has none)
-  const seedOnly = publicSiteContent(pickContent(null));
+  const seedOnly = publicSiteContent(pickContent(null), false);
   assert.equal(seedOnly.source, 'seed');
   assert.deepEqual(seedOnly.content.news, SEED_NEWS);
   assert.equal(seedOnly.content.advent, SEED_CONTENT.advent);
 });
 
-test('every public page reads through publicSiteContent; the store is only read', () => {
+// Péter 20161 (2026-12-07): Edina edits again, so with the switch on the pages show what she saves.
+test('editor ON: news, programs and advent from the store; with no or invalid stored content, the seed', () => {
+  const { content, source } = publicSiteContent(pickContent(stored()), true);
+  assert.equal(source, 'store');
+  assert.deepEqual(content.news, stored().news, 'the store\'s news, the editor\'s own item included');
+  assert.ok(content.news.some((n) => n.id === 'csak-a-tarban'));
+  assert.deepEqual(content.programs, stored().programs);
+  assert.deepEqual(content.advent, stored().advent);
+  for (const raw of [null, { news: 'nem lista' }]) {
+    const fallback = publicSiteContent(pickContent(raw), true);
+    assert.equal(fallback.source, 'seed');
+    assert.deepEqual(fallback.content.news, SEED_NEWS);
+    assert.deepEqual(fallback.content.programs, SEED_PROGRAMS);
+  }
+});
+
+test('every public page reads through publicSiteContent with the switch; the store is only read', () => {
   const loader = fs.readFileSync('src/content/publicContent.ts', 'utf8');
-  assert.match(loader, /return publicSiteContent\(await readContentSafely\(/);
+  assert.match(loader, /return publicSiteContent\(await readContentSafely\(\(\) => readCached\(configured\)\), editorEnabled\(\)\);/);
   for (const p of ['src/app/page.tsx', 'src/app/hirek/page.tsx', 'src/app/programok/page.tsx'])
     assert.match(fs.readFileSync(p, 'utf8'), /await getPublicContent\(\)/, p);
   assert.ok(!/\.write\(/.test(loader), 'the public loader never writes the store');

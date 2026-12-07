@@ -3,7 +3,7 @@ import { openGraphFor, pageUrl } from '@/lib/site';
 import Image from 'next/image';
 import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
 import PageHeader from '@/components/ui/PageHeader';
-import { FOUNDATION, PHONE_HREF } from '@/lib/foundation';
+import { EMAIL_HREF, FOUNDATION, PHONE_HREF } from '@/lib/foundation';
 import { IRODA_CIM, IRODA_TERKEP_SZOVEG, IRODA_TERKEP_URL, IRODANK } from '@/content/irodank';
 import { CSAPAT } from '@/content/csapat';
 
@@ -88,6 +88,11 @@ export default function IrodankPage() {
                 <p className="text-slate-700">
                   Telefon:{' '}
                   <a href={PHONE_HREF} className="font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap">{FOUNDATION.phone}</a>
+                </p>
+                {/* Edina 2026-12-06 22:42 (Gmail 1a24d85c459feb83): "Kikerülhet már az irodánk elérhetőségeinkhez". */}
+                <p className="text-slate-700">
+                  E-mail:{' '}
+                  <a href={EMAIL_HREF} className="font-semibold text-blue-700 hover:text-blue-900 break-all">{FOUNDATION.email}</a>
                 </p>
               </div>
             </div>

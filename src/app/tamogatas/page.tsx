@@ -28,7 +28,7 @@ export default function TamogatasPage() {
     {
       szam: "04",
       cim: "Véglegesítse és küldje be",
-      leiras: "Mentse el a nyilatkozatot, amellyel további költségek nélkül támogatja a Vas vármegyei autista gyermekeket."
+      leiras: "Mentse el a nyilatkozatot, amellyel további költségek nélkül támogatja a Vas megyei autista gyermekeket."
     }
   ];
 
@@ -40,7 +40,7 @@ export default function TamogatasPage() {
         foto={FEJLEC_FOTO['/tamogatas']}
         badge="Támogatási központ"
         title="Támogassa munkánkat – minden segítség számít!"
-        subtitle="Az Ön támogatása közvetlenül hozzájárul a Vas vármegyei autizmussal élő gyermekek képességfejlesztéséhez, a szülői közösség megtartásához és a krízishelyzetbe került családok segítéséhez."
+        subtitle="Az Ön támogatása közvetlenül hozzájárul a Vas megyei autizmussal élő gyermekek képességfejlesztéséhez, a szülői közösség megtartásához és a krízishelyzetbe került családok segítéséhez."
       />
 
       {/* 2. Három Fő Támogatási Forma (Kártyák) */}

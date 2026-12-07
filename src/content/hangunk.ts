@@ -6,7 +6,7 @@
 export type Mondat = { szoveg: string; forras: string };
 
 export const AMIERT_DOLGOZUNK: readonly Mondat[] = [
-  { szoveg: 'Közösséget formálunk, élményeket adunk és intézményeket támogatunk Vas vármegyében.', forras: 'src/app/programok/page.tsx (az oldal alcíme)' },
+  { szoveg: 'Közösséget formálunk, élményeket adunk és intézményeket támogatunk Vas megyében.', forras: 'src/app/programok/page.tsx (az oldal alcíme)' },
   { szoveg: 'Nemcsak közvetlenül a családokat segítjük, hanem azokat a szakmai intézményeket is, ahol a gyermekek a mindennapjaikat töltik.', forras: 'src/app/programok/page.tsx (intézményi támogatás)' },
   { szoveg: 'Az autizmus nem betegség, hanem idegrendszeri fejlődési sajátosság.', forras: 'src/app/autizmus/page.tsx (tények és tévhitek)' },
   { szoveg: 'Mint minden ember, az autizmussal élők is egyedi profilúak: mindenkinek megvannak az egyéni erősségei és a támogatást igénylő területei.', forras: 'src/app/autizmus/page.tsx (tények és tévhitek)' },

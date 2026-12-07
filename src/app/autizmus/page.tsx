@@ -55,7 +55,7 @@ export default function AutizmusPage() {
       answer: "A szemkontaktus tartásának ritkasága, a névre való válaszadás késése, a közös figyelem (mutatás) elmaradása, a beszédfejlődés megakadása, valamint az ismétlődő mozgások (pl. repkedés, sorba rendezés) adhatnak okot szakember felkeresésére."
     },
     {
-      question: "Hová fordulhatok Vas vármegyében diagnosztikai vizsgálatért?",
+      question: "Hová fordulhatok Vas megyében diagnosztikai vizsgálatért?",
       answer: `A Vas Vármegyei Pedagógiai Szakszolgálat Szakértői Bizottságához, illetve a gyermekorvos vagy védőnő javaslatára gyermekpszichiátriai szakrendelésre. Telefonon (${FOUNDATION.phone}) készséggel segítünk eligazodni az eljárásban.`
     },
     {

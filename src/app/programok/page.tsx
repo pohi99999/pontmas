@@ -19,7 +19,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = titledPage(
   '/programok',
   "Programjaink és rendezvényeink | PontMás Alapítvány",
-  "Közösséget formálunk, élményeket adunk és intézményeket támogatunk Vas vármegyében. Ismerje meg legfontosabb éves kezdeményezéseinket!",
+  "Közösséget formálunk, élményeket adunk és intézményeket támogatunk Vas megyében. Ismerje meg legfontosabb éves kezdeményezéseinket!",
 );
 
 export default async function ProgramokPage() {
@@ -40,7 +40,7 @@ export default async function ProgramokPage() {
         foto={FEJLEC_FOTO['/programok']}
         badge="Események és kezdeményezések"
         title="Programjaink és rendezvényeink"
-        subtitle="Közösséget formálunk, élményeket adunk és intézményeket támogatunk Vas vármegyében. Ismerje meg legfontosabb éves kezdeményezéseinket!"
+        subtitle="Közösséget formálunk, élményeket adunk és intézményeket támogatunk Vas megyében. Ismerje meg legfontosabb éves kezdeményezéseinket!"
       />
 
       {/* 2. Programok és Események Kategóriaválasztóval */}
@@ -58,7 +58,7 @@ export default async function ProgramokPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           <SectionHeader
             badge="Együttműködés"
-            title="Támogatott intézmények Vas vármegyében"
+            title="Támogatott intézmények Vas megyében"
             subtitle="Nemcsak közvetlenül a családokat segítjük, hanem azokat a szakmai intézményeket is, ahol a gyermekek a mindennapjaikat töltik."
           />
 

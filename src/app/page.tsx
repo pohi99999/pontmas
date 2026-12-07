@@ -87,7 +87,7 @@ export default async function Home() {
                 <span className="text-blue-700">támogatóbb világért</span>
               </h1>
               <p className="max-w-xl text-lg sm:text-xl text-slate-600 leading-relaxed mb-9 max-sm:mb-6">
-                Autizmussal élő gyermekek, családjaik és oktatási intézmények sokoldalú támogatása Vas vármegyében. Szakértelem, közösség és valódi segítség 2015 óta.
+                Autizmussal élő gyermekek, családjaik és oktatási intézmények sokoldalú támogatása Vas megyében. Szakértelem, közösség és valódi segítség 2015 óta.
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 [&>*]:whitespace-nowrap">
                 <Button href="/tamogatas" size="lg" variant="primary" leftIcon={<Heart size={20} className="fill-white/30" />}>
@@ -189,7 +189,7 @@ export default async function Home() {
           <FeatureCard
             icon={<School size={28} />}
             title="Intézményi segítség"
-            description="Vas vármegyei autizmus-specifikus és integráló iskolák, óvodák támogatása speciális fejlesztőeszközökkel."
+            description="Vas megyei autizmus-specifikus és integráló iskolák, óvodák támogatása speciális fejlesztőeszközökkel."
             linkHref="/programok"
             linkLabel="Támogatottak"
             thread="continue-right"

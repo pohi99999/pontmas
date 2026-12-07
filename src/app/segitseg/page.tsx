@@ -14,11 +14,11 @@ import { FOUNDATION } from '@/lib/foundation';
 
 export const metadata: Metadata = {
   title: "Amiben segíteni tudunk | PontMás Alapítvány",
-  description: "Mentorszülői tanácsadás, DATA applikáció támogatás, szakmai könyvtár kölcsönzés és intézményi eligazítás Vas vármegyében.",
+  description: "Mentorszülői tanácsadás, DATA applikáció támogatás, szakmai könyvtár kölcsönzés és intézményi eligazítás Vas megyében.",
   alternates: { canonical: pageUrl('/segitseg') },
   openGraph: openGraphFor('/segitseg', {
     title: "Amiben segíteni tudunk | PontMás Alapítvány",
-    description: "Autizmussal élő gyermekek és családjaik átfogó támogatása Vas vármegyében.",
+    description: "Autizmussal élő gyermekek és családjaik átfogó támogatása Vas megyében.",
   }),
 };
 
@@ -53,7 +53,7 @@ export default function HelpPage() {
     {
       icon: BookOpen,
       badge: "Tudástár",
-      title: "Vas Vármegyei Szakkönyvtár",
+      title: "Vas Megyei Szakkönyvtár",
       description: "Folyamatosan bővülő szakkönyvtárunkból érintett szülők, pedagógusok, gyógypedagógusok és egyetemi hallgatók egyaránt ingyenesen kölcsönözhetnek autizmus-specifikus szakkönyveket és fejlesztő anyagokat.",
       bullets: [
         "Korszerű magyar és külföldi szakirodalom",
@@ -67,7 +67,7 @@ export default function HelpPage() {
       icon: School,
       badge: "Oktatási kalauz",
       title: "Intézményi és integrációs eligazítás",
-      description: "Részletes felvilágosítást nyújtunk a Vas vármegyei autizmus-ellátásról, a szegregáltan és integráltan nevelő óvodákról, általános és középiskolákról, valamint fejlesztő központokról.",
+      description: "Részletes felvilágosítást nyújtunk a Vas megyei autizmus-ellátásról, a szegregáltan és integráltan nevelő óvodákról, általános és középiskolákról, valamint fejlesztő központokról.",
       bullets: [
         "Óvodai és iskolai beilleszkedési tanácsadás",
         "Együttműködés: Aranyhíd EGYMI, Micimackó Óvoda, Váci Mihály Ált. Isk.",
@@ -100,7 +100,7 @@ export default function HelpPage() {
         foto={FEJLEC_FOTO['/segitseg']}
         badge="Szolgáltatásaink és segítségnyújtás"
         title="Nem kell egyedül végigmennie ezen az úton."
-        subtitle="A PontMás Alapítvány 2015-ös megalakulása óta azért dolgozik, hogy a Vas vármegyei autizmussal élő gyermekek és családtagjaik minden élethelyzetben valódi, szakszerű és emberközeli támogatást kapjanak."
+        subtitle="A PontMás Alapítvány 2015-ös megalakulása óta azért dolgozik, hogy a Vas megyei autizmussal élő gyermekek és családtagjaik minden élethelyzetben valódi, szakszerű és emberközeli támogatást kapjanak."
       >
         <div className="flex flex-wrap gap-4">
           <Button href="#szolgaltatasok" variant="primary">

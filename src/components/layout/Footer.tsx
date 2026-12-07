@@ -19,13 +19,15 @@ export default function Footer() {
               <Image src="/brand/pontmas-jel.svg" alt="" width={369} height={398} sizes="45px" className="h-12 lg:h-10 xl:h-12 w-auto" />
               <div className="flex flex-col gap-1">
                 <Image src="/brand/pontmas-felirat.svg" alt="PontMás" width={599} height={132} sizes="140px" className="h-auto w-[140px] lg:w-[124px] xl:w-[140px]" />
-                <span className="text-[11px] lg:text-[9.5px] xl:text-[11px] font-medium text-slate-600 tracking-wide uppercase whitespace-nowrap">
-                  Vas Megyei Alapítvány
+                {/* The full name in two lines, as in the header (Edina 2026-12-06) */}
+                <span className="text-[11px] lg:text-[9.5px] xl:text-[11px] leading-tight font-medium text-slate-600 tracking-wide uppercase">
+                  <span className="block whitespace-nowrap">Vas Megyei Autista</span>
+                  <span className="block whitespace-nowrap">Gyermekekért Alapítvány</span>
                 </span>
               </div>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
-              {FOUNDATION.name}. 2015 óta a Vas vármegyei érintett családok és intézmények elkötelezett támogatója.
+              {FOUNDATION.name}. 2015 óta a Vas megyei érintett családok és intézmények elkötelezett támogatója.
             </p>
             <div className="flex items-center gap-2 text-xs text-blue-300 bg-blue-950/60 border border-blue-800/60 p-2.5 rounded-lg">
               <ShieldCheck size={16} className="text-blue-400 flex-shrink-0" />

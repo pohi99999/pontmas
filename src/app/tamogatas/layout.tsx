@@ -6,7 +6,7 @@ import { titledPage } from '@/lib/site';
 export const metadata: Metadata = titledPage(
   '/tamogatas',
   "Támogatás és adó 1% | PontMás Alapítvány",
-  "Az Ön támogatása közvetlenül hozzájárul a Vas vármegyei autizmussal élő gyermekek képességfejlesztéséhez, a szülői közösség megtartásához és a krízishelyzetbe került családok segítéséhez.",
+  "Az Ön támogatása közvetlenül hozzájárul a Vas megyei autizmussal élő gyermekek képességfejlesztéséhez, a szülői közösség megtartásához és a krízishelyzetbe került családok segítéséhez.",
 );
 
 export default function Layout({ children }: { children: React.ReactNode }) {

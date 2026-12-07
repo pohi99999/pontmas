@@ -173,8 +173,14 @@ export default function Header() {
               sizes="140px"
               className="hidden h-auto w-[100px] min-[360px]:w-[120px] min-[440px]:w-[140px] dark:block"
             />
-            <span className="hidden min-[340px]:block text-[9px] min-[360px]:text-[10px] min-[440px]:text-[11px] font-medium text-slate-500 tracking-tight min-[360px]:tracking-normal min-[440px]:tracking-wide uppercase whitespace-nowrap">
-              Vas Megyei Alapítvány
+            {/* The full name under the wordmark (Edina 2026-12-06: "Vas Megyei Alapítvány" is not the foundation's
+                name), in two lines as on the posters: VAS MEGYEI AUTISTA / GYERMEKEKÉRT ALAPÍTVÁNY. Below 520 px in
+                three (… / GYERMEKEKÉRT / ALAPÍTVÁNY): in two lines the brand was about 20 px wider than with the
+                short subtitle and touched the buttons on the right (measured 340-480 px); three lines are no wider
+                than the short form was, and a 1.1 line height keeps them inside the 80 px header row. */}
+            <span className="hidden min-[340px]:block text-[9px] min-[360px]:text-[10px] min-[440px]:text-[11px] leading-[1.1] min-[520px]:leading-tight font-medium text-slate-500 tracking-tight min-[360px]:tracking-normal min-[440px]:tracking-wide uppercase">
+              <span className="block whitespace-nowrap">Vas Megyei Autista</span>
+              <span className="block whitespace-nowrap">Gyermekekért<span className="max-[519px]:block"> Alapítvány</span></span>
             </span>
           </div>
         </Link>

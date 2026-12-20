@@ -55,12 +55,20 @@ export async function readContentSafely(read: () => Promise<unknown>): Promise<{
  * date: publishedAt is the publishing date, not the event's.
  * The past-tense text comes only from the 2024 report (point 3 and the poster printed in it, page 10):
  * "Az ősz folyamán két ilyen alkalomra került sor" + date, place, topic, speaker. Marveen 7374.
+ * The cake sale of 2026-12-19 (Marveen 12987): only what Edina's own announcement says, in the past tense, with no
+ * claim about how the day went (no amount, no visitor count). The date, the place and her poster stay on the card.
  */
 const LEZARULT: ReadonlyMap<string, Pick<NewsItem, 'badge' | 'title' | 'description' | 'highlights'>> = new Map([
   ['szuloklub-2024-10-26', {
     badge: 'Lezárult esemény • Szülőklub',
     title: 'Szülőklub – „Foglald el magad egy kicsit! Önálló szabadidős tevékenységek tervezése, tanítása”',
     description: 'A 2024 őszén megtartott két szülőklub egyike, a PontMás Alapítvány irodájában (Szombathely, Sugár út 9.). Téma: „Foglald el magad egy kicsit! Önálló szabadidős tevékenységek tervezése, tanítása”. Előadó: Bárdosi Emőke, az Aranyhíd EGYMI szakirányos gyógypedagógusa.',
+    highlights: [],
+  }],
+  ['sutivasar-2026-12-19', {
+    badge: 'Lezárult esemény • Jótékonysági sütivásár',
+    title: 'Jótékonysági sütivásár a Family Centerben',
+    description: 'A PontMás Vas Megyei Autista Gyermekekért Alapítvány jótékonysági sütivására a Family Center Szombathelyben. A vásár bevétele az alapítvány munkáját támogatja.\n\nNagyon köszönjük mindazoknak, akik süteményt ajánlottak fel, segítettek a szervezésben, vagy vásárlóként csatlakoztak hozzánk.',
     highlights: [],
   }],
 ]);

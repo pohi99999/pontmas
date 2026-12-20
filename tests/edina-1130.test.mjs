@@ -14,8 +14,9 @@ const item = (over) => ({ ...SEED_NEWS[0], featured: false, hidden: false, ...ov
 
 // 3) the home page shows the current news item, taken from the list
 test('homeNews: the /hirek banner item first, else the newest current one, else nothing', () => {
-  // today (Marveen 10380): the two grant news and the cake sale, in list order; the first is the /hirek banner
-  assert.deepEqual(homeNewsList(SEED_NEWS).map((n) => n.id), ['fof2026-nyertes-palyazat', 'szulo2026-nyertes-palyazat', 'sutivasar-2026-12-19']);
+  // since 2026-12-20 (Marveen 12987): the two grant news, in list order; the first is the /hirek banner. The cake
+  // sale of 12-19 is over, so it is not among them any more
+  assert.deepEqual(homeNewsList(SEED_NEWS).map((n) => n.id), ['fof2026-nyertes-palyazat', 'szulo2026-nyertes-palyazat']);
   assert.equal(homeNews(SEED_NEWS)?.id, 'fof2026-nyertes-palyazat');
   assert.equal(homeNews(SEED_NEWS)?.id, splitNews(SEED_NEWS).featured?.id, 'the same item as the /hirek banner');
   // at most three featured items, in list order; a hidden or ended one is never among them

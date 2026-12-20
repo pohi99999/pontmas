@@ -13,6 +13,7 @@ const { createElement: h } = await import('react');
 const { SEED_NEWS } = await src('content/seed.ts');
 const meg = await src('content/hirMegjelenes.ts');
 const cards = await src('components/content/ContentCards.tsx');
+const { homeNewsList, publicNews, splitNews } = await src('content/public.ts');
 
 const ID = 'sutivasar-2026-12-19';
 const item = SEED_NEWS.find((n) => n.id === ID);
@@ -40,8 +41,8 @@ test('the item: after the two grant news of 12-04, featured, her title and text 
   assert.deepEqual([...meg.HIR_KIEMELES.get(ID)], bold);
   // her signature's phone, the foundation's address and the tax number stay out of the editable content
   for (const s of ['+36209698715', '20 969', 'Váci M.', '18654996']) assert.ok(!JSON.stringify(item).includes(s), s);
-  // since 12-04 the grant news is the /hirek banner; the cake sale stays featured, so the home page still shows it
-  assert.ok(SEED_NEWS.filter((n) => !n.hidden && n.featured).some((n) => n.id === ID), 'still featured');
+  // since 12-04 the grant news is the /hirek banner
+  assert.ok(SEED_NEWS.filter((n) => !n.hidden && n.featured).some((n) => n.id === ID), 'still featured in the content: the code ends it (below)');
 });
 
 test('the banner: her badge, seven paragraphs, five bold parts, the poster whole beside the text', () => {
@@ -87,14 +88,31 @@ test("main's cards render the same markup as before: one plain <p>, no bold, no 
   assert.deepEqual(meg.descriptionBlocks('Egy sor, csillag *nélkül*.'), [[[{ text: 'Egy sor, csillag *nélkül*.', bold: false }]]], 'stars are not markup');
 });
 
-test('/hirek: since 12-04 the cake sale is a card with its poster, after the grant news and above the cards of main', async () => {
+test('/hirek: the ended cake sale is a card with its poster, after the grant news and above the cards of main', async () => {
   delete process.env.BLOB_READ_WRITE_TOKEN; delete process.env.BLOB_CONTENT_READ_WRITE_TOKEN;
   const html = renderToStaticMarkup(await (await src('app/hirek/page.tsx')).default());
   const text = htmlText(html);
+  const past = publicNews(item);
   const szulo = SEED_NEWS.find((n) => n.id === 'szulo2026-nyertes-palyazat');
-  inOrder(assert, text, [SEED_NEWS[0].title, 'További híreink és beszámolóink', szulo.title, item.badge, item.date, item.title, 'Rumi Edina', MAIN_NEWS[1].title]);
-  const card = (html.match(/<article[\s\S]*?<\/article>/g) ?? []).find((c) => htmlText(c).includes(item.title));
+  inOrder(assert, text, [SEED_NEWS[0].title, 'További híreink és beszámolóink', szulo.title, past.badge, past.date, past.title, 'Nagyon köszönjük', MAIN_NEWS[1].title]);
+  const card = (html.match(/<article[\s\S]*?<\/article>/g) ?? []).find((c) => htmlText(c).includes(past.title));
   assert.ok(card, 'the cake sale is a card');
   assert.ok(card.includes(`src="${meg.HIR_PLAKAT.get(ID).src}"`), 'the card shows her poster');
+  // the visible text invites nobody to a past day (the poster's alt text describes the poster, so it is not checked)
+  for (const bad of ['alálkozzunk', 'várja az érdeklődőket', 'tudják átadni', 'csatlakoznak hozzánk', 'Rumi Edina']) assert.ok(!text.includes(bad), bad);
   assert.equal((html.match(/<article/g) ?? []).length, MAIN_NEWS.length + 2, 'the banner is not a card; the cake sale and the second grant news are');
+});
+
+// Marveen 12987: the sale was on 2026-12-19. The editor is on, so the live item comes from the store, where it is
+// featured: the code has to end it whatever the store says.
+test('the sale is over: never on the home page or in the banner, also when the store features it', () => {
+  const stored = { ...item, hidden: false, featured: true, actionText: 'Ott leszek', actionHref: '/kapcsolat', googleFormHref: 'https://forms.gle/x' };
+  const { featured, rest } = splitNews([stored]);
+  assert.equal(featured, null);
+  assert.deepEqual([rest[0].featured, rest[0].actionHref, rest[0].googleFormHref], [false, '', undefined]);
+  assert.ok(rest[0].badge.startsWith('Lezárult esemény'));
+  assert.deepEqual([rest[0].date, rest[0].location], [item.date, item.location], 'when and where it was stays');
+  assert.deepEqual(homeNewsList([stored]), [], 'alone in the list it leaves no news block behind');
+  const other = { ...item, id: 'sutivasar-2027-12-18' };
+  assert.deepEqual(homeNewsList([stored, other]), [other], "next year's sale is shown");
 });

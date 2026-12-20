@@ -68,7 +68,7 @@ test('/hirek with no store renders exactly the item texts of main; the ended 202
   // others are cards ahead of main's
   assert.equal((html.match(/<article/g) ?? []).length, MAIN_NEWS.length + ADDED_NEWS_IDS.size - 1, 'one card per item');
   // no image in the cards of main; the page's header has its photo since L2, so the cards are looked at, not the page
-  const added = seed.SEED_NEWS.filter((n) => ADDED_NEWS_IDS.has(n.id)).map((n) => n.title);
+  const added = seed.SEED_NEWS.filter((n) => ADDED_NEWS_IDS.has(n.id)).map((n) => pub.publicNews(n).title);
   const cards = (html.match(/<article[\s\S]*?<\/article>/g) ?? []).filter((c) => !added.some((t) => htmlText(c).includes(t)));
   assert.equal(cards.length, MAIN_NEWS.length);
   for (const card of cards) assert.ok(!card.includes('<img'), 'no image in a card on main');

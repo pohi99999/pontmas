@@ -8,7 +8,7 @@ import { src } from './helpers/load.mjs';
 import { renderHtml, visibleText } from './helpers/render.mjs';
 
 const sw = await src('lib/editorSwitch.ts');
-const { publicSiteContent, pickContent } = await src('content/public.ts');
+const { publicNews, publicSiteContent, pickContent } = await src('content/public.ts');
 const { SEED_CONTENT, SEED_NEWS, SEED_PROGRAMS } = await src('content/seed.ts');
 
 // the tests never reach a store: without these the editor has none (createContentStore answers null)
@@ -126,7 +126,7 @@ test('every public page reads through publicSiteContent with the switch; the sto
 
 test('the home page and /hirek, rendered: the seed\'s news', async () => {
   const hirek = visibleText(await renderHtml('app/hirek/page.tsx'));
-  for (const n of SEED_NEWS.filter((x) => !x.hidden).slice(0, 3)) assert.ok(hirek.includes(n.title), n.title);
+  for (const n of SEED_NEWS.filter((x) => !x.hidden).slice(0, 3).map(publicNews)) assert.ok(hirek.includes(n.title), n.title);
   const home = visibleText(await renderHtml('app/page.tsx'));
   assert.ok(home.includes(SEED_NEWS[0].title));
 });

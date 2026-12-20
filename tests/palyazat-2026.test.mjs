@@ -95,12 +95,13 @@ test('/hirek: the FOF news is the banner, the SZÜLŐ2026 news the first card', 
   assert.ok(htmlText(first).includes(ITEMS[1].title), 'the first card');
 });
 
-test('home "Aktuális": the two grant news and the cake sale, in this order, each linked to /hirek', async () => {
+test('home "Aktuális": the two grant news in this order, each linked to /hirek; the ended cake sale is not there', async () => {
   assert.equal(HOME_NEWS_MAX, 3);
   const html = await renderHtml('app/page.tsx');
   const blocks = html.match(/<article data-fooldal-hir[\s\S]*?<\/article>/g) ?? [];
   const sale = SEED_NEWS.find((n) => n.id === 'sutivasar-2026-12-19');
-  assert.deepEqual(blocks.map((b) => [ITEMS[0], ITEMS[1], { title: sale.title }].findIndex((i) => htmlText(b).includes(i.title))), [0, 1, 2]);
+  assert.deepEqual(blocks.map((b) => ITEMS.findIndex((i) => htmlText(b).includes(i.title))), [0, 1]);
+  for (const s of [sale.title, 'sütivásár', 'Family Center', 'sutivasar-2026-12-19']) assert.ok(!html.includes(s), s);
   for (const b of blocks) assert.match(b, /href="\/hirek"[\s\S]*Részletek a Hírek oldalon/);
-  assert.deepEqual(homeNewsList(SEED_NEWS).map((n) => n.id), [...ITEMS.map((i) => i.id), 'sutivasar-2026-12-19']);
+  assert.deepEqual(homeNewsList(SEED_NEWS).map((n) => n.id), ITEMS.map((i) => i.id));
 });

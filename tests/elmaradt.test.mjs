@@ -15,6 +15,7 @@ const { createElement: h } = await import('react');
 const { renderToStaticMarkup } = await import('react-dom/server');
 
 const OKT26 = 'szuloklub-2024-10-26';
+const SUTIVASAR = 'sutivasar-2026-12-19';
 
 test('the 2024-10-26 parent club is among the earlier items, with no banner and no registration', () => {
   assert.ok(LEZARULT_ESEMENYEK.has(OKT26));
@@ -46,7 +47,7 @@ test('every other item is untouched: a later invitation can still be the banner,
   const later = { ...SEED_NEWS[0], id: 'szuloklub-2027-01-01', featured: true };
   assert.equal(publicNews(later), later);
   assert.equal(splitNews([later]).featured, later);
-  for (const n of SEED_NEWS.filter((x) => x.id !== OKT26)) assert.equal(publicNews(n), n, n.id);
+  for (const n of SEED_NEWS.filter((x) => ![OKT26, SUTIVASAR].includes(x.id))) assert.equal(publicNews(n), n, n.id);
 });
 
 test('the registration number is 18-01-0000323 everywhere; 18-01-0001850 is nowhere in src', async () => {

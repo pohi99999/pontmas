@@ -158,7 +158,10 @@ try {
     const failH = (m) => { failures++; console.log(`FAIL home first screen ${scheme} ${width}x${height}: ${m}`); };
     await hero.goto(BASE + '/', { waitUntil: 'networkidle' });
     const m = await hero.evaluate(() => {
-      const first = document.querySelector('main section');
+      // The hero's own first screen: what stands above it for a season (the New Year greeting, the advent calendar) is
+      // taken away first, so the hero is held to the same measure all year.
+      const first = document.querySelector('main h1').closest('section');
+      while (first.previousElementSibling) first.previousElementSibling.remove();
       const photo = first.querySelector('img').getBoundingClientRect();
       const mark = first.querySelector('img').closest('.relative').getBoundingClientRect();
       const buttons = [...first.querySelectorAll('a')].slice(0, 2).map((a) => ({ text: a.textContent.trim(), bottom: Math.round(a.getBoundingClientRect().bottom) }));

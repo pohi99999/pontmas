@@ -15,22 +15,24 @@ import { FOUNDATION } from '@/lib/foundation';
 import { HomeNewsCard } from '@/components/content/ContentCards';
 import { getPublicContent } from '@/content/publicContent';
 import { homeNewsList } from '@/content/public';
-import { publicAdvent } from '@/content/advent';
+import { aboveHero } from '@/content/newYear';
 import AdventCalendar from '@/components/content/AdventCalendar';
+import NewYearGreeting from '@/components/content/NewYearGreeting';
 
 // The home page's title and description are the site's own (the layout's); its address is its own.
 export const metadata: Metadata = pageMetadata('/');
 
 // The "Aktuális" block reads the news list (the editor's store, or the seed), like /hirek; the editor's save
 // revalidates this page too (src/lib/editorServer.ts). 300 s and not 3600 because of the advent calendar: the
-// day's window opens at midnight in Budapest, and the page is rendered again at most five minutes later.
+// day's window opens at midnight in Budapest, and the page is rendered again at most five minutes later. The New Year
+// greeting leaves the same way after 6 January.
 export const revalidate = 300;
 
 export default async function Home() {
   const { content } = await getPublicContent();
   const hirek = homeNewsList(content.news);
   // computed on the server at render time: a window that is not open yet sends nothing of its content
-  const advent = publicAdvent(content.advent, new Date());
+  const { greeting, advent } = aboveHero(content.advent, new Date());
   const stats = [
     { value: '2015 óta', label: 'Segítjük a családokat', count: { from: 2005, to: 2015, suffix: '' } },
     { value: '40+', label: 'Érintett család hálózatunkban', count: { from: 0, to: 40, suffix: '+' } },
@@ -39,7 +41,11 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col gap-16 md:gap-24 pb-20">
-      
+
+      {/* 0. Újévi köszöntő (the foundation, 2026-12-28, Marveen 14554): until the end of 6 January 2027 it stands in the
+          calendar's place; aboveHero() gives one of the two, never both. */}
+      {greeting && <NewYearGreeting />}
+
       {/* 0. Adventi naptár (Edina 2026-12-01, Marveen 9900): shown from 1 December to 6 January while the editor's
           switch is on; the windows and what opens when come from publicAdvent(). While it is shown it is the page's
           FIRST section, above the hero (Edina 12-01 16:4x, Péter, Marveen 9929), first in the markup too, so what is

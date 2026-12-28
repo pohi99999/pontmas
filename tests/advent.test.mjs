@@ -110,7 +110,8 @@ test('the rendered calendar: an open window is a button, a locked one shows no c
 test('the home page renders the calendar from publicAdvent() on the server, as the first section above the hero, revalidated every 300 s', () => {
   const page = fs.readFileSync(path.resolve('src/app/page.tsx'), 'utf8');
   assert.match(page, /export const revalidate = 300;/);
-  assert.match(page, /const advent = publicAdvent\(content\.advent, new Date\(\)\);/);
+  // aboveHero() is publicAdvent(), except while the New Year greeting stands in the calendar's place (tests/newyear.test.mjs)
+  assert.match(page, /const \{ greeting, advent \} = aboveHero\(content\.advent, new Date\(\)\);/);
   assert.match(page, /<AdventCalendar windows=\{advent\.windows\} \/>/);
   assert.ok(!/content\.advent\.days/.test(page), 'the raw days never reach the page markup');
   // Edina 12-01, Marveen 9929: while shown, the calendar is the first section, above the hero (and its h1), in the

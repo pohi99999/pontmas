@@ -416,6 +416,11 @@ h2 {
 .sensory-friendly .pm-egyszazalek { grid-template-columns: minmax(0, 1fr); }
 .sensory-friendly [data-hatter] { display: none; }
 
+/* The New Year greeting's card (12-28, Marveen 14554): the warm light of its picture on the site's paper, and a dark
+   brown of the same warmth in the dark theme. The soft mode mutes it with the rest of the page. */
+.pm-ujev { background-color: #fcf3e2; border-color: #ecd6ab; }
+.dark .pm-ujev { background-color: #2a2115; border-color: #4d3b19; }
+
 /* The advent calendar (Lumen 12-01, Péter 19413, Marveen 9924): Edina's advent pictures, pine green #0d2616, cream
    #efe2bd and gold #ecb14f, measured from her first picture. The same in the light and the dark theme (like the
    footer, a dark panel in both). Still: no animation at all; only a colour change on hover, which the soft mode and
